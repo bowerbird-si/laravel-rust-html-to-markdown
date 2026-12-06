@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-html-to-markdown-conformance",
+    "description": "The PHP oracle for laravel-rust-html-to-markdown's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "league/html-to-markdown": "5.2.4"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

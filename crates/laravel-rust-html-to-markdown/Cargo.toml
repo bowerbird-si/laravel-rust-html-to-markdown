@@ -1,0 +1,20 @@
+[package]
+name = "laravel-rust-html-to-markdown"
+description = "Rust port of league/html-to-markdown: extensible HTML to Markdown converter for Laravel for Rust. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-html-to-markdown"
+readme = "README.md"
+keywords = ["laravel", "html-to-markdown", "league"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
