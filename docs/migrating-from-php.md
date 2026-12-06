@@ -2,18 +2,45 @@
 
 Replace League's PHP entry point with the Rust converter and check the differences that matter for your documents and custom extensions.
 
+## Before and after
+
+PHP (`league/html-to-markdown`):
+
 ```php
 $converter = new League\HTMLToMarkdown\HtmlConverter(['header_style' => 'atx']);
+$converter->getEnvironment()->addConverter(new League\HTMLToMarkdown\Converter\TableConverter());
 echo $converter->convert('<h1>Notes</h1>');
 ```
+
+Rust (`laravel-rust-html-to-markdown`):
+
+```rust
+use laravel_rust_html_to_markdown::{
+    Configuration, Environment, HeaderStyle, HtmlConverter, converters::TableConverter,
+};
+
+let mut config = Configuration::default();
+config.set_header_style(HeaderStyle::Atx);
+
+let mut env = Environment::create_default(config);
+env.add_converter(TableConverter);
+
+let converter = HtmlConverter::with_environment(env);
+assert_eq!(converter.convert("<h1>Notes</h1>")?, "# Notes");
+```
+
+If you load options dynamically from JSON or a map, `HtmlConverter::with_options(options)` accepts League's string keys directly:
 
 ```rust
 use laravel_rust_html_to_markdown::HtmlConverter;
 
-let converter = HtmlConverter::with_options([("header_style".into(), "atx".into())].into_iter().collect());
+let converter = HtmlConverter::with_options(
+    [("header_style".into(), "atx".into())].into_iter().collect(),
+);
 assert_eq!(converter.convert("<h1>Notes</h1>")?, "# Notes");
-# Ok::<(), laravel_rust_html_to_markdown::HtmlToMarkdownError>(())
 ```
+
+## API mapping
 
 | PHP | Rust |
 | --- | --- |
@@ -52,6 +79,12 @@ HTML prevents Markdown syntax from being recognized.
 ## Differences from PHP
 
 - Repeated calls on the same converter do not carry the alternate list marker forward.
-- Parsing uses HTML5 rather than libxml. The [coverage matrix](../parity.toml) lists the parser-sensitive cases.
+- Parsing uses HTML5 rather than libxml. The [coverage matrix](https://github.com/bowerbird-si/laravel-rust-html-to-markdown/blob/main/parity.toml) lists the parser-sensitive cases.
 - There is no standalone CLI. Use the library from your own command or application.
 - Rust adds input-size and nesting limits. See [Security](security.md#limits).
+
+## Next steps
+
+- [Getting started](getting-started.md) — install the adapter or core crate and register `HtmlToMarkdownServiceProvider`.
+- [Security](security.md) — raw HTML handling and `max_input_bytes` / `max_depth` limits.
+- [Troubleshooting](troubleshooting.md) — `HtmlToMarkdownError` variants and common conversion pitfalls.

@@ -4,8 +4,16 @@ Convert HTML fragments to Markdown with League-compatible defaults, optional Mar
 
 Community package, not affiliated with Laravel.
 
+## Start here
+
 | If you want to… | Read |
 | --- | --- |
-| Convert your first fragment or register a Laravel service | [Getting started](getting-started.md) |
-| Move a PHP integration to Rust | [Migrating from PHP](migrating-from-php.md) |
-| Choose limits and handle user-supplied HTML | [Security](security.md) |
+| Convert your first fragment, enable tables, or register a Laravel service | [Getting started](getting-started.md) |
+| Move a `league/html-to-markdown` PHP integration to Rust | [Migrating from PHP](migrating-from-php.md) |
+
+## Security and help
+
+| If you want to… | Read |
+| --- | --- |
+| Choose input/depth limits and handle user-supplied HTML safely | [Security](security.md) |
+| Look up `HtmlToMarkdownError` variants and fix common conversion issues | [Troubleshooting](troubleshooting.md) |

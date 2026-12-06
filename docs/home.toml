@@ -1,0 +1,91 @@
+# The package's home page on oss.bowerbird.si (read at a pinned commit). The docs overview is
+# docs/index.md. Keep claims in step with the README.
+
+tagline = "Convert HTML fragments to Markdown with League-compatible defaults and custom converters."
+lead = "Rust port of league/html-to-markdown 5.2.4, checked against 520 PHP fixtures. Convert HTML with setext or ATX headings, opt-in Markdown tables, custom element converters, and a shared Laravel for Rust service provider."
+install = "cargo add laravel-rust-html-to-markdown"
+
+[[feature]]
+title = "League-compatible defaults"
+text = "Checked against 520 fixtures from `league/html-to-markdown` 5.2.4 across headings, emphasis, lists, links, images, code blocks, and blockquotes."
+
+[[feature]]
+title = "Opt-in Markdown tables"
+text = "Register `TableConverter` (or set `section.tables = true` in Laravel config) to turn HTML tables into Markdown pipes with configurable captions and pipe escaping."
+
+[[feature]]
+title = "Extensible converter trait"
+text = "Implement `Converter` with optional `pre_convert` DOM rewrites via `ElementMut` and register it on `Environment` for custom tags or wrappers."
+
+[[feature]]
+title = "Laravel for Rust service"
+text = "Register `HtmlToMarkdownServiceProvider` to bind a thread-safe `HtmlConverter` singleton configured through `HtmlToMarkdownConfig`."
+
+[[feature]]
+title = "Framework-free core crate"
+text = "Depend on `laravel-rust-html-to-markdown-core` directly for standalone Rust tools with zero Laravel dependency."
+
+[[feature]]
+title = "Bounded input and depth"
+text = "Configure `max_input_bytes` and `max_depth` (default 512) to fail fast on oversized or deeply nested documents, with `Send + Sync` per-call state reset."
+
+[[example]]
+title = "Convert an HTML fragment"
+text = "Use League-compatible defaults to turn an HTML article fragment into Markdown."
+lang = "rust"
+code = """
+use laravel_rust_html_to_markdown::{HtmlConverter, HtmlToMarkdownError};
+
+fn main() -> Result<(), HtmlToMarkdownError> {
+    let html = "<h1>Field notes</h1><p>Bring a <strong>pencil</strong>.</p>";
+    let markdown = HtmlConverter::new().convert(html)?;
+    assert_eq!(markdown, "Field notes\\n===========\\n\\nBring a **pencil**.");
+    Ok(())
+}
+"""
+
+[[example]]
+title = "Enable ATX headings and Markdown tables"
+text = "Configure typed options on `Configuration`, attach `TableConverter`, and cap input size for untrusted HTML."
+lang = "rust"
+code = """
+use laravel_rust_html_to_markdown::{
+    Configuration, Environment, HeaderStyle, HtmlConverter, converters::TableConverter,
+};
+
+let mut config = Configuration::default();
+config.set_header_style(HeaderStyle::Atx);
+config.max_input_bytes = Some(256 * 1024);
+
+let mut env = Environment::create_default(config);
+env.add_converter(TableConverter);
+
+let converter = HtmlConverter::with_environment(env);
+let md = converter.convert("<h1>Oak</h1><table><tr><th>Age</th></tr><tr><td>42</td></tr></table>")?;
+assert_eq!(md, "# Oak\\n\\n| Age |\\n|---|\\n| 42 |");
+"""
+
+[[example]]
+title = "Register the Laravel for Rust service"
+text = "Configure the shared `HtmlConverter` singleton once during application bootstrap."
+lang = "rust"
+code = """
+use laravel::Application;
+use laravel_rust_html_to_markdown::{
+    HeaderStyle, HtmlConverter, HtmlToMarkdownConfig, HtmlToMarkdownServiceProvider,
+};
+
+let app = Application::configure()
+    .with_providers(|providers| {
+        providers.add(HtmlToMarkdownServiceProvider);
+    })
+    .with_config(|config, _| {
+        let section = config.section_mut::<HtmlToMarkdownConfig>();
+        section.options.set_header_style(HeaderStyle::Atx);
+        section.tables = true;
+    })
+    .create();
+
+let converter = app.resolve::<HtmlConverter>().await;
+let md = converter.convert("<h1>Oak</h1>")?;
+"""

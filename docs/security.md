@@ -15,4 +15,10 @@ for your application. If unset, there is no built-in byte cap. The default `max_
 bounds nesting in the parsed tree. A limit breach returns `InputTooLarge` or `DepthLimit`.
 Set separate request-body and output limits when converting user-supplied documents.
 
-Report security problems using the [security policy](../SECURITY.md).
+Report security problems using the [security policy](https://github.com/bowerbird-si/laravel-rust-html-to-markdown/blob/main/SECURITY.md).
+
+## Next steps
+
+- [Getting started](getting-started.md) — configure `max_input_bytes`, `max_depth`, and the Laravel service provider.
+- [Troubleshooting](troubleshooting.md) — `InputTooLarge`, `DepthLimit`, and raw HTML output pitfalls.
+- [Migrating from PHP](migrating-from-php.md) — options and differences from `league/html-to-markdown`.
