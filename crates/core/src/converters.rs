@@ -272,12 +272,12 @@ converter!(
         if value.is_empty() {
             return Ok("\n".into());
         }
-        let style = ctx
-            .config()
-            .get_option("header_style")
-            .and_then(Value::as_str)
-            .unwrap_or("setext");
-        if level <= 2 && style == "setext" && !e.is_descendant_of(&["blockquote"]) {
+        let is_setext = match ctx.config().get_option("header_style") {
+            None => true,
+            Some(Value::String(style)) => style == "setext",
+            Some(_) => false,
+        };
+        if level <= 2 && is_setext && !e.is_descendant_of(&["blockquote"]) {
             let underline = if level == 1 { "=" } else { "-" };
             Ok(format!(
                 "{value}\n{}\n\n",

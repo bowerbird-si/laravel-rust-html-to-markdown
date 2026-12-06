@@ -104,6 +104,7 @@ fn malformed_table_source_disables_code_markdown() -> Result<(), HtmlToMarkdownE
     for source in [
         "<table><tr><td><table><tr><td>x</td></tr></table></td></tr></table>",
         "<table><div>x</div><tr><td>y</td></tr></table>",
+        "<table><col><tr><td>y</td></tr></table>",
         "<tbody><tr><td>z</td></tr></tbody>",
     ] {
         let result = converter.convert(&format!("<p><code>x()</code></p>{source}"))?;
@@ -112,6 +113,9 @@ fn malformed_table_source_disables_code_markdown() -> Result<(), HtmlToMarkdownE
             "{source}: {result}"
         );
     }
+    let valid_colgroup =
+        "<p><code>x()</code></p><table><colgroup><col></colgroup><tr><td>y</td></tr></table>";
+    assert!(converter.convert(valid_colgroup)?.starts_with("`x()`"));
     let input = r#"<p><code>x()</code></p><!-- <td>not a tag</td> --><script>const text = "<tr>";</script>"#;
     assert!(converter.convert(input)?.starts_with("`x()`"));
     Ok(())
@@ -120,7 +124,30 @@ fn malformed_table_source_disables_code_markdown() -> Result<(), HtmlToMarkdownE
 #[test]
 fn configuration_has_all_defaults() {
     let config = Configuration::default();
-    assert_eq!(config.options().len(), 14);
+    assert_eq!(config.options().len(), 13);
+    assert!(config.get_option("list_item_style_alternate").is_none());
     assert_eq!(config.max_depth, 512);
     assert_eq!(config.max_input_bytes, None);
+}
+
+#[test]
+fn shallow_repeated_root_attributes_merge_without_quadratic_scan() -> Result<(), HtmlToMarkdownError> {
+    let mut html = String::from("<!DOCTYPE html>");
+    for i in 0..2000 {
+        html.push_str(&format!("<html a{i}=\"v{i}\" dup=\"first\">"));
+    }
+    html.push_str("<p>Oak</p></html>");
+    let doc = laravel_rust_html_to_markdown_core::Document::parse(&html)?;
+    let root_html = std::iter::successors(Some(doc.root()), Element::next)
+        .find(|e| e.tag_name() == "html")
+        .ok_or(HtmlToMarkdownError::InvalidHtml)?;
+    assert_eq!(root_html.attribute("a0"), Some("v0"));
+    assert_eq!(root_html.attribute("a1999"), Some("v1999"));
+    assert_eq!(root_html.attribute("dup"), Some("first"));
+    let attrs: Vec<_> = root_html.attributes().collect();
+    assert_eq!(attrs.len(), 2001);
+    assert_eq!(attrs[0], ("a0", "v0"));
+    assert_eq!(attrs[1], ("dup", "first"));
+    assert_eq!(attrs[2000], ("a1999", "v1999"));
+    Ok(())
 }

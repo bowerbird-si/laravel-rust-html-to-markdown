@@ -23,7 +23,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 511
+count = 519
 source = "self"
 
 [parity]
@@ -41,7 +41,7 @@ core = true
 id = "convert.sanitize"
 upstream = "HtmlConverter::sanitize exact entity decode, doctype strip, wrapper tag order, and edge whitespace trim"
 status = "covered"
-tests = ["conformance/cases/edge.json#sanitize-edges", "conformance/cases/edge.json#sanitize-order", "conformance/cases/edge.json#sanitize-decodes-once", "conformance/cases/edge.json#attributed-body"]
+tests = ["conformance/cases/edge.json#sanitize-edges", "conformance/cases/edge.json#sanitize-order", "conformance/cases/edge.json#sanitize-decodes-once", "conformance/cases/edge.json#sanitize-html4-lang-rang", "conformance/cases/edge.json#attributed-body"]
 core = true
 
 [[ability]]
@@ -55,7 +55,7 @@ core = true
 id = "converter.headers"
 upstream = "HeaderConverter supports h1-h6 in setext (default) and atx header_style, including inside blockquotes and with <br>"
 status = "covered"
-tests = ["conformance/cases/upstream.json#headers-1", "conformance/cases/upstream.json#headers-3", "conformance/cases/upstream.json#headers-8", "conformance/cases/upstream.json#sanitization-10", "conformance/cases/edge.json#bookstack-composed"]
+tests = ["conformance/cases/upstream.json#headers-1", "conformance/cases/upstream.json#headers-3", "conformance/cases/upstream.json#headers-8", "conformance/cases/upstream.json#sanitization-10", "conformance/cases/edge.json#header-style-false", "conformance/cases/edge.json#bookstack-composed"]
 core = true
 
 [[ability]]
@@ -76,7 +76,7 @@ core = true
 id = "converter.images"
 upstream = "ImageConverter handles img src, alt, title escaping, and titled images with empty destinations"
 status = "covered"
-tests = ["conformance/cases/upstream.json#image-1", "conformance/cases/upstream.json#link-and-image-attributes-stay-inside-of-their-syntax-2"]
+tests = ["conformance/cases/upstream.json#image-1", "conformance/cases/upstream.json#link-and-image-attributes-stay-inside-of-their-syntax-10", "conformance/cases/upstream.json#link-and-image-attributes-stay-inside-of-their-syntax-12"]
 core = true
 
 [[ability]]
@@ -131,14 +131,14 @@ core = true
 id = "config.remove-nodes"
 upstream = "remove_nodes strips specified tag subtrees without corrupting surrounding blocks or merged emphasis"
 status = "covered"
-tests = ["conformance/cases/upstream.json#remove-nodes-1", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis"]
+tests = ["conformance/cases/upstream.json#remove-nodes-1", "conformance/cases/edge.json#pi-remove-nodes", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis"]
 core = true
 
 [[ability]]
 id = "config.options-and-coerce"
 upstream = "Configuration defaults, merge, replace, setOption, getOption, custom keys, chainable HtmlConverter::setOptions, and Coerce::toString"
 status = "covered"
-tests = ["conformance/cases/api.json#recursive-options", "conformance/cases/api.json#stringable", "conformance/cases/api.json#float", "conformance/cases/api.json#object", "crates/core/tests/contracts.rs::configuration_has_all_defaults"]
+tests = ["conformance/cases/api.json#defaults-map", "conformance/cases/api.json#recursive-options", "conformance/cases/api.json#stringable", "conformance/cases/api.json#float", "conformance/cases/api.json#object", "crates/core/tests/contracts.rs::configuration_has_all_defaults"]
 core = true
 
 [[ability]]
@@ -152,28 +152,28 @@ core = true
 id = "element.api"
 upstream = "ElementInterface navigation (parent, children, next, previous, isBlock, isWhitespace, isDescendantOf, equals, siblingPosition, getValue, C14N getChildrenAsString)"
 status = "covered"
-tests = ["conformance/cases/api.json#canonical-navigation", "crates/core/src/dom.rs::sibling_position_changes_after_replacement_and_detachment"]
+tests = ["conformance/cases/api.json#canonical-navigation", "conformance/cases/api.json#pi-navigation", "crates/core/src/dom.rs::sibling_position_changes_after_replacement_and_detachment"]
 core = true
 
 [[ability]]
 id = "environment.custom-and-pre-converters"
 upstream = "Custom Converter and PreConverter hooks with inherited ConverterKind classification and fallible error propagation"
 status = "covered"
-tests = ["conformance/cases/edge.json#bookstack-composed", "conformance/cases/edge.json#converter-failure", "crates/core/tests/contracts.rs::custom_preconverter_changes_the_snapshot"]
+tests = ["conformance/cases/edge.json#bookstack-composed", "conformance/cases/edge.json#pi-custom-converter", "conformance/cases/edge.json#converter-failure", "crates/core/tests/contracts.rs::custom_preconverter_changes_the_snapshot"]
 core = true
 
 [[ability]]
 id = "security.raw-html-and-preceding"
 upstream = "RawHtml attribute encoding, raw-code override inside HTML/malformed tables, PrecedingMarkdown backslash/100-sibling cutoff"
 status = "covered"
-tests = ["conformance/cases/upstream.json#attributes-of-raw-html-stay-encoded-1", "conformance/cases/upstream.json#code-delimiters-cannot-be-escaped-3", "conformance/cases/upstream.json#custom-code-converter-is-overridden-inside-of-raw-html-2", "conformance/cases/edge.json#preceding-siblings-100", "conformance/cases/edge.json#preceding-siblings-101", "crates/core/tests/contracts.rs::malformed_table_source_disables_code_markdown"]
+tests = ["conformance/cases/upstream.json#attributes-of-raw-html-stay-encoded-1", "conformance/cases/upstream.json#code-delimiters-cannot-be-escaped-7", "conformance/cases/upstream.json#custom-code-converter-is-overridden-inside-of-raw-html-2", "conformance/cases/edge.json#table-direct-col", "conformance/cases/edge.json#table-colgroup-col", "conformance/cases/edge.json#preceding-siblings-100", "conformance/cases/edge.json#preceding-siblings-101", "crates/core/tests/contracts.rs::malformed_table_source_disables_code_markdown"]
 core = true
 
 [[ability]]
 id = "security.pathological"
-upstream = "Upstream 9-case pathological input suite completes linearly without stack overflow or quadratic blowup"
+upstream = "Upstream 9-case pathological input suite, bounded depth/memory safeguards, and fuzz target corpus"
 status = "covered"
-tests = ["conformance/cases/pathological.json#backslashes-before-code", "conformance/cases/pathological.json#large-previous-sibling", "conformance/cases/pathological.json#misplaced-cells", "conformance/cases/pathological.json#comments-before-root", "conformance/cases/pathological.json#processing-instructions", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis", "conformance/cases/pathological.json#long-comment", "conformance/cases/pathological.json#pipe-after-backslashes", "conformance/cases/pathological.json#ordered-list-siblings", "crates/core/tests/contracts.rs::limits_and_reuse"]
+tests = ["conformance/cases/pathological.json#backslashes-before-code", "conformance/cases/pathological.json#large-previous-sibling", "conformance/cases/pathological.json#misplaced-cells", "conformance/cases/pathological.json#comments-before-root", "conformance/cases/pathological.json#processing-instructions", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis", "conformance/cases/pathological.json#long-comment", "conformance/cases/pathological.json#pipe-after-backslashes", "conformance/cases/pathological.json#ordered-list-siblings", "crates/core/tests/contracts.rs::limits_and_reuse", "crates/core/tests/contracts.rs::shallow_repeated_root_attributes_merge_without_quadratic_scan", "crates/core/src/engine.rs::reclaims_detached_buffers_across_deep_nesting"]
 core = true
 
 [[ability]]

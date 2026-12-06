@@ -1,0 +1,22 @@
+[package]
+name = "laravel-rust-html-to-markdown-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+members = ["."]
+
+[dependencies]
+laravel-rust-html-to-markdown-core = { path = "../crates/core" }
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "convert_html"
+path = "fuzz_targets/convert_html.rs"
+test = false
+doc = false
+bench = false

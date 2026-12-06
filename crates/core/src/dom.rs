@@ -25,6 +25,7 @@ pub(crate) struct Node {
     pub(crate) prev: Option<NodeId>,
     pub(crate) next: Option<NodeId>,
     pub(crate) implicit: bool,
+    pub(crate) is_pi: bool,
     prefix: Cell<Option<(usize, Prefix)>>,
     revision: usize,
 }
@@ -36,6 +37,7 @@ impl Node {
             text: String::new(),
             attrs: Vec::new(),
             implicit: false,
+            is_pi: false,
             parent: None,
             first: None,
             last: None,
@@ -50,6 +52,15 @@ impl Node {
         Self {
             text: text.into(),
             ..Self::new(tag)
+        }
+    }
+
+    pub(crate) fn pi(target: impl Into<String>, data: impl Into<String>) -> Self {
+        Self {
+            tag: target.into(),
+            text: data.into(),
+            is_pi: true,
+            ..Self::new("")
         }
     }
 
@@ -163,11 +174,33 @@ impl Document {
         }
     }
 
-    pub(crate) fn replace(&mut self, id: NodeId, markdown: String) {
-        if let Some(parent) = self.nodes[id.0].parent {
-            let next = self.push(Node::text("#text", markdown));
-            self.insert(parent, Some(id), next);
-            self.detach(id);
+    pub(crate) fn replace(&mut self, id: NodeId, markdown: String) -> Option<NodeId> {
+        let parent = self.nodes[id.0].parent?;
+        let next = self.push(Node::text("#text", markdown));
+        self.insert(parent, Some(id), next);
+        self.detach(id);
+        Some(next)
+    }
+
+    /// Reclaims string and attribute buffers for a detached subtree iteratively.
+    pub(crate) fn reclaim_if_detached(&mut self, root: NodeId) {
+        if self.nodes[root.0].parent.is_some() {
+            return;
+        }
+        let mut stack = vec![root];
+        while let Some(id) = stack.pop() {
+            let node = &mut self.nodes[id.0];
+            node.text = String::new();
+            node.attrs = Vec::new();
+            let mut child = node.first.take();
+            node.last = None;
+            while let Some(child_id) = child {
+                let next = self.nodes[child_id.0].next.take();
+                self.nodes[child_id.0].parent = None;
+                self.nodes[child_id.0].prev = None;
+                stack.push(child_id);
+                child = next;
+            }
         }
     }
 
@@ -285,9 +318,13 @@ impl<'a> Element<'a> {
             .map(|(key, value)| (key.as_str(), value.as_str()))
     }
 
+    pub(crate) fn is_pi(&self) -> bool {
+        self.data().is_pi
+    }
+
     /// PHP's `getValue`, concatenating descendant text without tags or comments.
     pub fn value(&self) -> String {
-        if self.tag_name().starts_with('#') && self.tag_name() != "#document" {
+        if self.is_pi() || (self.tag_name().starts_with('#') && self.tag_name() != "#document") {
             return self.data().text.clone();
         }
         let mut result = String::new();
@@ -324,16 +361,21 @@ impl<'a> Element<'a> {
         let mut frames = vec![(*self, false)];
         while let Some((node, closing)) = frames.pop() {
             let tag = node.tag_name();
+            if node.is_pi() {
+                out.push_str("<?");
+                out.push_str(tag);
+                if !node.data().text.is_empty() {
+                    out.push(' ');
+                    out.push_str(&node.data().text);
+                }
+                out.push_str("?>");
+                if node.id == self.id {
+                    out.push('\n');
+                }
+                continue;
+            }
             match tag {
                 "#text" | "#cdata-section" => escape_xml(&node.data().text, false, &mut out),
-                "#pi" => {
-                    out.push_str("<?");
-                    out.push_str(&node.data().text);
-                    out.push_str("?>");
-                    if node.id == self.id {
-                        out.push('\n');
-                    }
-                }
                 "#comment" => {}
                 _ if closing => {
                     out.push_str("</");

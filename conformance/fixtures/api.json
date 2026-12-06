@@ -96,6 +96,34 @@
         {
             "id": "stringable",
             "out": "Oak"
+        },
+        {
+            "id": "defaults-map",
+            "out": {
+                "header_style": "setext",
+                "suppress_errors": true,
+                "strip_tags": false,
+                "strip_placeholder_links": false,
+                "bold_style": "**",
+                "italic_style": "*",
+                "remove_nodes": "",
+                "hard_break": false,
+                "list_item_style": "-",
+                "preserve_comments": false,
+                "use_autolinks": true,
+                "table_pipe_escape": "\\|",
+                "table_caption_side": "top"
+            }
+        },
+        {
+            "id": "pi-navigation",
+            "out": {
+                "tag": "inside",
+                "value": "y?",
+                "canonical": "<?inside y??>\n",
+                "raw": "<?inside y??>\n",
+                "next": "#text"
+            }
         }
     ]
 }

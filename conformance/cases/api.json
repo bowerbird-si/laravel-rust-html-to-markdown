@@ -78,6 +78,15 @@
       "id": "stringable",
       "fn": "coerce",
       "stringable": "Oak"
+    },
+    {
+      "id": "defaults-map",
+      "fn": "defaults"
+    },
+    {
+      "id": "pi-navigation",
+      "fn": "pi_element",
+      "html": "<p>x<?inside y?>z</p>"
     }
   ]
 }

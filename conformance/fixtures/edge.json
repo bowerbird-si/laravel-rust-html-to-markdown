@@ -86,6 +86,30 @@
         {
             "id": "bookstack-delegation",
             "out": "<div><code>x&#40;&#41;</code></div>Normal ![Oak](/oak)\n\n```\ntext\n```"
+        },
+        {
+            "id": "sanitize-html4-lang-rang",
+            "out": "〈Oak〉"
+        },
+        {
+            "id": "table-direct-col",
+            "out": "| a |\n|---|\n\n<code>x&#40;&#41;</code>"
+        },
+        {
+            "id": "table-colgroup-col",
+            "out": "| a |\n|---|\n\n`x()`"
+        },
+        {
+            "id": "pi-remove-nodes",
+            "out": "xz"
+        },
+        {
+            "id": "pi-custom-converter",
+            "out": "x`y?`z"
+        },
+        {
+            "id": "header-style-false",
+            "out": "# Oak\n\n## Ash"
         }
     ]
 }

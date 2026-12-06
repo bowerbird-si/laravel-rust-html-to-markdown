@@ -106,6 +106,11 @@ fn decode_entity(name: &str) -> Option<char> {
     if HTML4_ENTITIES.binary_search(&name).is_err() {
         return None;
     }
+    match name {
+        "lang" => return Some('\u{2329}'),
+        "rang" => return Some('\u{232A}'),
+        _ => {}
+    }
     let key = format!("{name};");
     let (a, _) = web_atoms::NAMED_ENTITIES.get(key.as_str())?;
     char::from_u32(*a)
@@ -432,7 +437,7 @@ impl RawHtml {
     /// Preserve the canonical opening tag and attributes around the current contents.
     pub fn from_element(element: &Element<'_>) -> String {
         let tag = element.tag_name();
-        if tag.starts_with('#') {
+        if tag.starts_with('#') || element.is_pi() {
             return decode_entities(&element.children_as_string());
         }
         let opening = if element

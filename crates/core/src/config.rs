@@ -61,8 +61,8 @@ impl Default for Configuration {
             "header_style": "setext", "suppress_errors": true, "strip_tags": false,
             "strip_placeholder_links": false, "bold_style": "**", "italic_style": "*",
             "remove_nodes": "", "hard_break": false, "list_item_style": "-",
-            "list_item_style_alternate": "", "preserve_comments": false,
-            "use_autolinks": true, "table_pipe_escape": "\\|", "table_caption_side": "top"
+            "preserve_comments": false, "use_autolinks": true,
+            "table_pipe_escape": "\\|", "table_caption_side": "top"
         });
         Self::new(options.as_object().cloned().unwrap_or_default())
     }

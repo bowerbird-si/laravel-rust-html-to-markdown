@@ -110,6 +110,20 @@ fn dispatch(case: &Value) -> Result<Value, Box<dyn std::error::Error>> {
         } else {
             Coerce::to_string(&case["value"])
         }),
+        "defaults" => json!(Configuration::default().options()),
+        "pi_element" => {
+            let doc = Document::parse(html)?;
+            let pi = std::iter::successors(Some(doc.root()), Element::next)
+                .find(|e| e.tag_name() == "inside")
+                .ok_or("no inside PI")?;
+            json!({
+                "tag": pi.tag_name(),
+                "value": pi.value(),
+                "canonical": pi.children_as_string(),
+                "raw": RawHtml::from_element(&pi),
+                "next": pi.next().map(|n| n.tag_name()),
+            })
+        }
         "configuration" => {
             let mut cfg = Configuration::new(options(&case["options"]));
             cfg.merge(options(&case["merge"]));
@@ -156,6 +170,9 @@ fn dispatch(case: &Value) -> Result<Value, Box<dyn std::error::Error>> {
                     }
                     "custom-code" => {
                         env.add_converter(Custom("code"));
+                    }
+                    "custom-pi" => {
+                        env.add_converter(Custom("inside"));
                     }
                     "failing" => {
                         env.add_converter(Custom("blink"));

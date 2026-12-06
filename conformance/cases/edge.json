@@ -118,6 +118,46 @@
       "id": "bookstack-delegation",
       "fn": "bookstack",
       "html": "<div><code>x()</code></div><p>Normal <img src=\"/oak\" alt=\"Oak\"></p><input type=\"text\"><pre class=\"discard\">text</pre>"
+    },
+    {
+      "id": "sanitize-html4-lang-rang",
+      "fn": "sanitize",
+      "html": "&lang;Oak&rang;"
+    },
+    {
+      "id": "table-direct-col",
+      "html": "<table><col><tr><td>a</td></tr></table><p><code>x()</code></p>",
+      "extensions": [
+        "table"
+      ]
+    },
+    {
+      "id": "table-colgroup-col",
+      "html": "<table><colgroup><col></colgroup><tr><td>a</td></tr></table><p><code>x()</code></p>",
+      "extensions": [
+        "table"
+      ]
+    },
+    {
+      "id": "pi-remove-nodes",
+      "html": "<?build abc?><p>x<?inside y?>z</p>",
+      "options": {
+        "remove_nodes": "build inside"
+      }
+    },
+    {
+      "id": "pi-custom-converter",
+      "html": "<p>x<?inside y?>z</p>",
+      "extensions": [
+        "custom-pi"
+      ]
+    },
+    {
+      "id": "header-style-false",
+      "html": "<h1>Oak</h1><h2>Ash</h2>",
+      "options": {
+        "header_style": false
+      }
     }
   ]
 }

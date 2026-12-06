@@ -448,7 +448,13 @@ impl HtmlConverter {
                             markdown.push('\n');
                         }
                     }
-                    doc.replace(id, markdown);
+                    let replacement = doc.replace(id, markdown);
+                    if let Some(prev) = previous {
+                        doc.reclaim_if_detached(prev);
+                    }
+                    if replacement.is_some_and(|next_id| doc.nodes[next_id.0].next.is_none()) {
+                        doc.reclaim_if_detached(id);
+                    }
                 }
             }
         }
@@ -598,5 +604,61 @@ fn outside_container(e: &Element<'_>, kind: ConverterKind) -> bool {
         "tr" => !e.is_descendant_of(&["table"]),
         "li" => !e.parent().is_some_and(|p| list_tag(p.tag_name())),
         _ => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reclaims_detached_buffers_across_deep_nesting() -> Result<(), HtmlToMarkdownError> {
+        let converter =
+            HtmlConverter::with_options([("strip_tags".into(), true.into())].into_iter().collect());
+        let leaf = "x".repeat(32 * 1024);
+        let depth = 400;
+        let single_child = format!("{}{leaf}{}", "<div>".repeat(depth), "</div>".repeat(depth));
+        let mut doc = crate::parser::parse(&single_child, 512)?;
+        let root = doc
+            .ids(Document::ROOT)
+            .find(|id| doc.nodes[id.0].tag == "html")
+            .ok_or(HtmlToMarkdownError::InvalidHtml)?;
+        let mut ctx = ConversionContext {
+            config: converter.config(),
+            removed: HashSet::new(),
+            flattens: false,
+            keeps_code: false,
+            after_raw: false,
+            clean_table: false,
+            inline: false,
+            list_style: None,
+            tables: HashMap::new(),
+        };
+        converter.walk(&mut doc, root, &mut ctx, 512)?;
+        let retained_bytes: usize = doc.nodes.iter().map(|node| node.text.len()).sum();
+        assert!(
+            retained_bytes <= leaf.len() * 2 + 8192,
+            "retained {retained_bytes} bytes across {depth} levels for a {}-byte leaf",
+            leaf.len()
+        );
+        assert_eq!(converter.convert(&single_child)?, leaf);
+
+        let multi_sibling = format!(
+            "{}<span>{leaf}</span><em>end</em>{}",
+            "<div>".repeat(200),
+            "</div>".repeat(200)
+        );
+        let mut doc2 = crate::parser::parse(&multi_sibling, 512)?;
+        let root2 = doc2
+            .ids(Document::ROOT)
+            .find(|id| doc2.nodes[id.0].tag == "html")
+            .ok_or(HtmlToMarkdownError::InvalidHtml)?;
+        converter.walk(&mut doc2, root2, &mut ctx, 512)?;
+        let retained_multi: usize = doc2.nodes.iter().map(|node| node.text.len()).sum();
+        assert!(
+            retained_multi <= leaf.len() * 2 + 8192,
+            "retained {retained_multi} bytes with sibling wrapper",
+        );
+        Ok(())
     }
 }

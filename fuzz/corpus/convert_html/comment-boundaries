@@ -1,0 +1,1 @@
+<!-- normal --><!-- bad --!> <script>alert(1)</script> --><!-- nested --> <p>after</p>

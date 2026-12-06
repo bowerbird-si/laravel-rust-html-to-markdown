@@ -14,6 +14,7 @@ use html5ever::{
 use std::{
     borrow::Cow,
     cell::{Cell, RefCell},
+    collections::{HashMap, HashSet},
     rc::Rc,
 };
 
@@ -30,6 +31,7 @@ struct Arena {
     body_seen: Cell<bool>,
     restore_name: RefCell<Option<(LocalName, LocalName)>>,
     pi: Cell<bool>,
+    attr_names: RefCell<HashMap<NodeId, HashSet<String>>>,
 }
 
 fn pseudo() -> QualName {
@@ -117,21 +119,17 @@ impl TreeSink for Arena {
     }
 
     fn create_comment(&self, content: StrTendril) -> Id {
-        let is_pi = self.pi.get();
-        let content = if is_pi {
-            content.trim_start_matches('?')
+        let node = if self.pi.get() {
+            let (target, data) = split_pi(&content);
+            Node::pi(target, data)
         } else {
-            &content
+            Node::text("#comment", content.as_ref())
         };
-        self.add(
-            Node::text(if is_pi { "#pi" } else { "#comment" }, content),
-            pseudo(),
-            false,
-        )
+        self.add(node, pseudo(), false)
     }
 
     fn create_pi(&self, target: StrTendril, data: StrTendril) -> Id {
-        self.add(Node::text("#pi", format!("{target} {data}?")), pseudo(), false)
+        self.add(Node::pi(target.as_ref(), data.as_ref()), pseudo(), false)
     }
 
     fn append(&self, parent: &Id, child: NodeOrText<Id>) {
@@ -186,8 +184,12 @@ impl TreeSink for Arena {
     fn add_attrs_if_missing(&self, target: &Id, attrs: Vec<Attribute>) {
         let mut doc = self.doc.borrow_mut();
         let dest = &mut doc.nodes[target.id.0].attrs;
+        let mut index = self.attr_names.borrow_mut();
+        let seen = index
+            .entry(target.id)
+            .or_insert_with(|| dest.iter().map(|(name, _)| name.clone()).collect());
         for (key, value) in attributes(attrs) {
-            if !dest.iter().any(|(name, _)| name == &key) {
+            if seen.insert(key.clone()) {
                 dest.push((key, value));
             }
         }
@@ -305,10 +307,7 @@ impl TableSource {
         }
         let p = self.stack.last().map_or("", AsRef::as_ref);
         self.malformed |= match p {
-            "table" => !matches!(
-                t,
-                "caption" | "colgroup" | "thead" | "tbody" | "tfoot" | "tr" | "col"
-            ),
+            "table" => !matches!(t, "caption" | "colgroup" | "thead" | "tbody" | "tfoot" | "tr"),
             "thead" | "tbody" | "tfoot" => t != "tr",
             "tr" => !matches!(t, "td" | "th"),
             _ => false,
@@ -430,6 +429,19 @@ impl TokenSink for Source {
     }
 }
 
+fn split_pi(raw: &str) -> (&str, &str) {
+    let body = raw.strip_prefix('?').unwrap_or(raw);
+    if let Some(pos) = body.find(|c: char| c.is_ascii_whitespace()) {
+        let target = &body[..pos];
+        let data = body[pos..].trim_start_matches(|c: char| c.is_ascii_whitespace());
+        (target, data)
+    } else if let Some(target) = body.strip_suffix('?') {
+        (target, "?")
+    } else {
+        (body, "")
+    }
+}
+
 pub(crate) fn parse(html: &str, depth: usize) -> Result<Document, HtmlToMarkdownError> {
     let sink = Arena {
         doc: RefCell::new(Document::new()),
@@ -437,6 +449,7 @@ pub(crate) fn parse(html: &str, depth: usize) -> Result<Document, HtmlToMarkdown
         body_seen: Cell::new(false),
         restore_name: RefCell::default(),
         pi: Cell::new(false),
+        attr_names: RefCell::default(),
     };
     let builder = TreeBuilder::new(
         sink,
@@ -500,7 +513,10 @@ fn restore_structure(doc: &mut Document, body_seen: bool) {
     };
     let misplaced: Vec<_> = doc
         .ids(Document::ROOT)
-        .filter(|id| matches!(doc.nodes[id.0].tag.as_str(), "#comment" | "#pi"))
+        .filter(|id| {
+            let node = &doc.nodes[id.0];
+            node.tag == "#comment" || (node.is_pi && node.tag != "xml")
+        })
         .collect();
     let before = doc.nodes[body.0].first;
     for id in misplaced {

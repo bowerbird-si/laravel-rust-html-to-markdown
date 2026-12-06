@@ -75,6 +75,26 @@ function dispatch(array $case): mixed
             } catch (InvalidArgumentException $error) {
                 return ['error' => $error->getMessage()];
             }
+        case 'defaults':
+            return (new HtmlConverter())->getConfig()->getOption();
+        case 'pi_element':
+            $dom = new DOMDocument();
+            $dom->loadHTML('<?xml encoding="UTF-8">' . $case['html']);
+            $p = $dom->getElementsByTagName('p')->item(0);
+            $pi = null;
+            foreach ($p->childNodes as $child) {
+                if ($child->nodeType === XML_PI_NODE) {
+                    $pi = new Element($child);
+                    break;
+                }
+            }
+            return [
+                'tag' => $pi->getTagName(),
+                'value' => $pi->getValue(),
+                'canonical' => $pi->getChildrenAsString(),
+                'raw' => RawHtml::fromElement($pi),
+                'next' => $pi->getNext()?->getTagName(),
+            ];
         case 'configuration':
             $config = new Configuration($case['options']);
             $config->merge($case['merge']);
@@ -113,6 +133,7 @@ function dispatch(array $case): mixed
                 $converter->getEnvironment()->addConverter(match ($ext) {
                     'table' => new TableConverter(),
                     'custom-code' => customConverter('code'),
+                    'custom-pi' => customConverter('inside'),
                     'failing' => customConverter('blink'),
                 });
             }
