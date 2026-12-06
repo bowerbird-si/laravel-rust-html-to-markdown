@@ -6,6 +6,8 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - Core `laravel-rust-html-to-markdown-core` crate porting `league/html-to-markdown` `5.2.4` with all 17 built-in converters (`DefaultConverter`, `BlockquoteConverter`, `CodeConverter`, `CommentConverter`, `DivConverter`, `EmphasisConverter`, `HardBreakConverter`, `HeaderConverter`, `HorizontalRuleConverter`, `ImageConverter`, `LinkConverter`, `ListBlockConverter`, `ListItemConverter`, `ParagraphConverter`, `PreformattedConverter`, `TextConverter`, and opt-in `TableConverter`).

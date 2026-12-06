@@ -1,7 +1,7 @@
 # laravel-rust-html-to-markdown
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-html-to-markdown/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-html-to-markdown/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20520%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-html-to-markdown/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-html-to-markdown/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-html-to-markdown?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-html-to-markdown) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-html-to-markdown?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-html-to-markdown) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20520%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Rust port of [`league/html-to-markdown`](https://github.com/thephpleague/html-to-markdown): extensible HTML to Markdown converter for Laravel for Rust. Community package, not affiliated with Laravel.
@@ -9,13 +9,13 @@ Rust port of [`league/html-to-markdown`](https://github.com/thephpleague/html-to
 Convert HTML fragments to Markdown with League-compatible defaults. Register converters for tables or
 your own elements, or share a converter through the Laravel for Rust application container.
 
-**Status:** in development, not released yet.
+**Status:** alpha (`0.1.0`).
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-html-to-markdown = { git = "https://github.com/bowerbird-si/laravel-rust-html-to-markdown" }
+laravel-rust-html-to-markdown = "0.1"
 ```
 
 ```rust

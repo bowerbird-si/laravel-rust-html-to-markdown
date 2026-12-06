@@ -5,7 +5,7 @@ Install the crate, convert a short article, then register a shared converter if 
 Use the Rust version in the [compatibility table](../README.md#compatibility).
 
 ```shellscript
-cargo add laravel-rust-html-to-markdown --git https://github.com/bowerbird-si/laravel-rust-html-to-markdown
+cargo add laravel-rust-html-to-markdown
 ```
 
 ```rust
