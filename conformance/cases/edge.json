@@ -158,6 +158,10 @@
       "options": {
         "header_style": false
       }
+    },
+    {
+      "id": "pi-target-html",
+      "html": "<?html target?><p>Oak</p>"
     }
   ]
 }

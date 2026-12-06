@@ -12,5 +12,5 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - Extensible `Converter` trait with `ConverterKind` classification inheritance, fallible conversion, `Element` / `ElementMut` pre-conversion hooks, and BookStack custom converter compatibility.
 - Full `Configuration` options, `RawHtml`, `Backticks`, `LinkSyntax`, `NoBreakSpaces`, `PrecedingMarkdown`, and `sanitize()` parity verified against pinned PHP 8.4 fixtures.
 - `laravel-rust-html-to-markdown` facade crate with `HtmlToMarkdownServiceProvider` for Laravel for Rust.
-- Input byte, nesting depth, and intermediate buffer limits plus a `cargo-fuzz` target (`fuzz/fuzz_targets/convert_html.rs`) and seed corpus.
+- Input byte and nesting depth limits, incremental reclamation of detached conversion buffers, and a `cargo-fuzz` target (`fuzz/fuzz_targets/convert_html.rs`) with seed corpus.
 - Documented intentional differences from PHP (`list_item_style_alternate` per-call reset for thread-safe `&self` conversion, HTML5 parser behavior without global `libxml` warning state, and deferred standalone CLI).

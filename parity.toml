@@ -23,7 +23,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 519
+count = 520
 source = "self"
 
 [parity]
@@ -152,7 +152,7 @@ core = true
 id = "element.api"
 upstream = "ElementInterface navigation (parent, children, next, previous, isBlock, isWhitespace, isDescendantOf, equals, siblingPosition, getValue, C14N getChildrenAsString)"
 status = "covered"
-tests = ["conformance/cases/api.json#canonical-navigation", "conformance/cases/api.json#pi-navigation", "crates/core/src/dom.rs::sibling_position_changes_after_replacement_and_detachment"]
+tests = ["conformance/cases/api.json#canonical-navigation", "conformance/cases/api.json#pi-navigation", "conformance/cases/edge.json#pi-target-html", "crates/core/src/dom.rs::sibling_position_changes_after_replacement_and_detachment"]
 core = true
 
 [[ability]]
@@ -173,7 +173,7 @@ core = true
 id = "security.pathological"
 upstream = "Upstream 9-case pathological input suite, bounded depth/memory safeguards, and fuzz target corpus"
 status = "covered"
-tests = ["conformance/cases/pathological.json#backslashes-before-code", "conformance/cases/pathological.json#large-previous-sibling", "conformance/cases/pathological.json#misplaced-cells", "conformance/cases/pathological.json#comments-before-root", "conformance/cases/pathological.json#processing-instructions", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis", "conformance/cases/pathological.json#long-comment", "conformance/cases/pathological.json#pipe-after-backslashes", "conformance/cases/pathological.json#ordered-list-siblings", "crates/core/tests/contracts.rs::limits_and_reuse", "crates/core/tests/contracts.rs::shallow_repeated_root_attributes_merge_without_quadratic_scan", "crates/core/src/engine.rs::reclaims_detached_buffers_across_deep_nesting"]
+tests = ["conformance/cases/pathological.json#backslashes-before-code", "conformance/cases/pathological.json#large-previous-sibling", "conformance/cases/pathological.json#misplaced-cells", "conformance/cases/pathological.json#comments-before-root", "conformance/cases/pathological.json#processing-instructions", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis", "conformance/cases/pathological.json#long-comment", "conformance/cases/pathological.json#pipe-after-backslashes", "conformance/cases/pathological.json#ordered-list-siblings", "crates/core/tests/contracts.rs::limits_and_reuse", "crates/core/src/parser.rs::repeated_root_attribute_merges_stay_linear_in_attribute_count", "crates/core/src/engine.rs::reclaims_detached_buffers_across_deep_nesting"]
 core = true
 
 [[ability]]

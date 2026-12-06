@@ -263,7 +263,10 @@ impl HtmlConverter {
         if !doc.has_content {
             return Err(HtmlToMarkdownError::InvalidHtml);
         }
-        let Some(root) = doc.ids(Document::ROOT).find(|id| doc.nodes[id.0].tag == "html") else {
+        let Some(root) = doc
+            .ids(Document::ROOT)
+            .find(|id| !doc.nodes[id.0].is_pi && doc.nodes[id.0].tag == "html")
+        else {
             return Err(HtmlToMarkdownError::InvalidHtml);
         };
         let flattens = self.env.converter_for_tag("td").kind() != ConverterKind::Default;
@@ -285,7 +288,9 @@ impl HtmlConverter {
             list_style: None,
             tables: HashMap::new(),
         };
-        self.walk(&mut doc, root, &mut ctx, depth)?;
+        let mut peak_text_capacity = 0usize;
+        self.walk_inner(&mut doc, root, &mut ctx, depth, &mut peak_text_capacity)?;
+        let _ = peak_text_capacity;
         // PHP serializes the final text node with saveHTML, then decodes that
         // serialization once. Preserve that boundary instead of decoding Markdown.
         let mut saved = doc.doctype.clone().map_or_else(String::new, |d| d + "\n");
@@ -318,12 +323,13 @@ impl HtmlConverter {
         result.trim_matches(['\n', '\r', '\0', '\x0b']).to_owned()
     }
 
-    fn walk(
+    fn walk_inner(
         &self,
         doc: &mut Document,
         root: NodeId,
         ctx: &mut ConversionContext<'_>,
         limit: usize,
+        peak_text_capacity: &mut usize,
     ) -> Result<(), HtmlToMarkdownError> {
         let mut queue = vec![Visit::Enter {
             id: root,
@@ -455,6 +461,14 @@ impl HtmlConverter {
                     if replacement.is_some_and(|next_id| doc.nodes[next_id.0].next.is_none()) {
                         doc.reclaim_if_detached(id);
                     }
+                    #[cfg(test)]
+                    {
+                        let live_capacity: usize = doc.nodes.iter().map(|node| node.text.capacity()).sum();
+                        if live_capacity > *peak_text_capacity {
+                            *peak_text_capacity = live_capacity;
+                        }
+                    }
+                    let _ = &peak_text_capacity;
                 }
             }
         }
@@ -634,8 +648,14 @@ mod tests {
             list_style: None,
             tables: HashMap::new(),
         };
-        converter.walk(&mut doc, root, &mut ctx, 512)?;
-        let retained_bytes: usize = doc.nodes.iter().map(|node| node.text.len()).sum();
+        let mut peak_single = 0usize;
+        converter.walk_inner(&mut doc, root, &mut ctx, 512, &mut peak_single)?;
+        let retained_bytes: usize = doc.nodes.iter().map(|node| node.text.capacity()).sum();
+        assert!(
+            peak_single <= leaf.len() * 3 + 16_384,
+            "peak live text capacity {peak_single} exceeded linear bound for {depth} levels of {}-byte leaf",
+            leaf.len()
+        );
         assert!(
             retained_bytes <= leaf.len() * 2 + 8192,
             "retained {retained_bytes} bytes across {depth} levels for a {}-byte leaf",
@@ -651,10 +671,15 @@ mod tests {
         let mut doc2 = crate::parser::parse(&multi_sibling, 512)?;
         let root2 = doc2
             .ids(Document::ROOT)
-            .find(|id| doc2.nodes[id.0].tag == "html")
+            .find(|id| !doc2.nodes[id.0].is_pi && doc2.nodes[id.0].tag == "html")
             .ok_or(HtmlToMarkdownError::InvalidHtml)?;
-        converter.walk(&mut doc2, root2, &mut ctx, 512)?;
-        let retained_multi: usize = doc2.nodes.iter().map(|node| node.text.len()).sum();
+        let mut peak_multi = 0usize;
+        converter.walk_inner(&mut doc2, root2, &mut ctx, 512, &mut peak_multi)?;
+        let retained_multi: usize = doc2.nodes.iter().map(|node| node.text.capacity()).sum();
+        assert!(
+            peak_multi <= leaf.len() * 3 + 16_384,
+            "peak live text capacity {peak_multi} exceeded linear bound with sibling wrapper",
+        );
         assert!(
             retained_multi <= leaf.len() * 2 + 8192,
             "retained {retained_multi} bytes with sibling wrapper",

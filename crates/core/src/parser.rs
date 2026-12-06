@@ -32,6 +32,8 @@ struct Arena {
     restore_name: RefCell<Option<(LocalName, LocalName)>>,
     pi: Cell<bool>,
     attr_names: RefCell<HashMap<NodeId, HashSet<String>>>,
+    #[cfg(test)]
+    attr_merge_checks: Cell<usize>,
 }
 
 fn pseudo() -> QualName {
@@ -189,6 +191,8 @@ impl TreeSink for Arena {
             .entry(target.id)
             .or_insert_with(|| dest.iter().map(|(name, _)| name.clone()).collect());
         for (key, value) in attributes(attrs) {
+            #[cfg(test)]
+            self.attr_merge_checks.set(self.attr_merge_checks.get() + 1);
             if seen.insert(key.clone()) {
                 dest.push((key, value));
             }
@@ -450,6 +454,8 @@ pub(crate) fn parse(html: &str, depth: usize) -> Result<Document, HtmlToMarkdown
         restore_name: RefCell::default(),
         pi: Cell::new(false),
         attr_names: RefCell::default(),
+        #[cfg(test)]
+        attr_merge_checks: Cell::new(0),
     };
     let builder = TreeBuilder::new(
         sink,
@@ -507,8 +513,13 @@ fn restore_structure(doc: &mut Document, body_seen: bool) {
         }
     }
 
-    let html = doc.ids(Document::ROOT).find(|id| doc.nodes[id.0].tag == "html");
-    let Some(body) = html.and_then(|html| doc.ids(html).find(|id| doc.nodes[id.0].tag == "body")) else {
+    let html = doc
+        .ids(Document::ROOT)
+        .find(|id| !doc.nodes[id.0].is_pi && doc.nodes[id.0].tag == "html");
+    let Some(body) = html.and_then(|html| {
+        doc.ids(html)
+            .find(|id| !doc.nodes[id.0].is_pi && doc.nodes[id.0].tag == "body")
+    }) else {
         return;
     };
     let misplaced: Vec<_> = doc
@@ -521,5 +532,68 @@ fn restore_structure(doc: &mut Document, body_seen: bool) {
     let before = doc.nodes[body.0].first;
     for id in misplaced {
         doc.insert(body, before, id);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn repeated_root_attribute_merges_stay_linear_in_attribute_count() -> Result<(), HtmlToMarkdownError> {
+        fn merge_checks_for(tags: usize) -> Result<(usize, usize), HtmlToMarkdownError> {
+            let mut html = String::from("<!DOCTYPE html>");
+            for i in 0..tags {
+                html.push_str(&format!("<html a{i}=\"v{i}\" dup=\"first\">"));
+            }
+            html.push_str("<p>Oak</p></html>");
+            let sink = Arena {
+                doc: RefCell::new(Document::new()),
+                start: RefCell::default(),
+                body_seen: Cell::new(false),
+                restore_name: RefCell::default(),
+                pi: Cell::new(false),
+                attr_names: RefCell::default(),
+                attr_merge_checks: Cell::new(0),
+            };
+            let builder = TreeBuilder::new(
+                sink,
+                TreeBuilderOpts {
+                    scripting_enabled: false,
+                    ..TreeBuilderOpts::default()
+                },
+            );
+            let tokenizer = Tokenizer::new(
+                Source {
+                    tree: builder,
+                    after_pre: Cell::new(false),
+                    table: RefCell::default(),
+                    bogus_pi: Cell::new(false),
+                    code_depth: Cell::new(0),
+                    orphan_li: Cell::new(0),
+                },
+                TokenizerOpts::default(),
+            );
+            let buffer = BufferQueue::default();
+            buffer.push_back(html.as_str().into());
+            while !matches!(tokenizer.feed(&buffer), TokenizerResult::Done) {}
+            tokenizer.end();
+            let checks = tokenizer.sink.tree.sink.attr_merge_checks.get();
+            let doc = tokenizer.sink.tree.sink.finish();
+            let root_html = doc
+                .ids(Document::ROOT)
+                .find(|id| !doc.nodes[id.0].is_pi && doc.nodes[id.0].tag == "html")
+                .ok_or(HtmlToMarkdownError::InvalidHtml)?;
+            Ok((checks, doc.nodes[root_html.0].attrs.len()))
+        }
+
+        let (checks_small, attrs_small) = merge_checks_for(200)?;
+        let (checks_large, attrs_large) = merge_checks_for(2000)?;
+        assert_eq!(attrs_small, 201);
+        assert_eq!(attrs_large, 2001);
+        // Each subsequent start tag carries 2 attributes, so O(1) indexed checks scale strictly linearly (10x, never 100x).
+        assert_eq!(checks_small, 199 * 2);
+        assert_eq!(checks_large, 1999 * 2);
+        Ok(())
     }
 }
