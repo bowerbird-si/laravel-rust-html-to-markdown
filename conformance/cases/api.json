@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "id": "canonical-navigation",
+      "html": "<div z=\"2\" a=\"&quot;\" title=\"\"><br> foo<!-- c --><em>bar</em> </div>",
+      "fn": "element"
+    },
+    {
+      "id": "registry",
+      "fn": "environment"
+    },
+    {
+      "id": "recursive-options",
+      "fn": "configuration",
+      "options": {
+        "a": {
+          "b": 1,
+          "c": [
+            1,
+            2
+          ]
+        },
+        "old": true
+      },
+      "merge": {
+        "a": {
+          "b": 2,
+          "c": [
+            3
+          ]
+        }
+      },
+      "replace": {
+        "new": 1
+      }
+    },
+    {
+      "id": "null",
+      "fn": "coerce",
+      "value": null
+    },
+    {
+      "id": "true",
+      "fn": "coerce",
+      "value": true
+    },
+    {
+      "id": "false",
+      "fn": "coerce",
+      "value": false
+    },
+    {
+      "id": "integer",
+      "fn": "coerce",
+      "value": -42
+    },
+    {
+      "id": "float",
+      "fn": "coerce",
+      "value": 12.5
+    },
+    {
+      "id": "string",
+      "fn": "coerce",
+      "value": "Oak"
+    },
+    {
+      "id": "list",
+      "fn": "coerce",
+      "value": []
+    },
+    {
+      "id": "object",
+      "fn": "coerce",
+      "value": {}
+    },
+    {
+      "id": "stringable",
+      "fn": "coerce",
+      "stringable": "Oak"
+    }
+  ]
+}

@@ -1,0 +1,1901 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "league/html-to-markdown": "5.2.4"
+        },
+        "libxml": "2.9.14"
+    },
+    "group": "upstream",
+    "cases": [
+        {
+            "id": "empty-input-1",
+            "out": ""
+        },
+        {
+            "id": "empty-input-2",
+            "out": ""
+        },
+        {
+            "id": "plain-text-1",
+            "out": "test"
+        },
+        {
+            "id": "plain-text-2",
+            "out": "test"
+        },
+        {
+            "id": "plain-text-3",
+            "out": "\\*test\\*"
+        },
+        {
+            "id": "plain-text-4",
+            "out": "\\_test\\_"
+        },
+        {
+            "id": "plain-text-5",
+            "out": "\\\\\\*test\\\\\\*"
+        },
+        {
+            "id": "plain-text-6",
+            "out": "test\\[test\\]"
+        },
+        {
+            "id": "plain-text-7",
+            "out": "<div>_test_</div>"
+        },
+        {
+            "id": "plain-text-8",
+            "out": "<div>*test*</div>"
+        },
+        {
+            "id": "plain-text-9",
+            "out": "\\\\ &#96; \\* \\_ { } \\[ \\] ( ) &gt; &gt; # + - . !"
+        },
+        {
+            "id": "line-breaks-1",
+            "out": "test another line"
+        },
+        {
+            "id": "line-breaks-2",
+            "out": "test another line"
+        },
+        {
+            "id": "line-breaks-3",
+            "out": "test  \nanother line"
+        },
+        {
+            "id": "line-breaks-4",
+            "out": "test  \n another line"
+        },
+        {
+            "id": "line-breaks-5",
+            "out": "test  \n*another* line"
+        },
+        {
+            "id": "line-breaks-6",
+            "out": "test  \nanother line"
+        },
+        {
+            "id": "line-breaks-7",
+            "out": "test  \nanother line"
+        },
+        {
+            "id": "line-breaks-8",
+            "out": "test  \nanother line"
+        },
+        {
+            "id": "line-breaks-9",
+            "out": "test  \nanother line"
+        },
+        {
+            "id": "line-breaks-10",
+            "out": "test\nanother line"
+        },
+        {
+            "id": "line-breaks-11",
+            "out": "test\nanother line"
+        },
+        {
+            "id": "line-breaks-12",
+            "out": "test\nanother line"
+        },
+        {
+            "id": "line-breaks-13",
+            "out": "test\nanother line"
+        },
+        {
+            "id": "line-breaks-14",
+            "out": "foo\n\n<table><tr><td>bar</td></tr></table>\n\nbaz"
+        },
+        {
+            "id": "headers-1",
+            "out": "Test\n===="
+        },
+        {
+            "id": "headers-2",
+            "out": "Test\n----"
+        },
+        {
+            "id": "headers-3",
+            "out": "> # Test"
+        },
+        {
+            "id": "headers-4",
+            "out": "> ## Test"
+        },
+        {
+            "id": "headers-5",
+            "out": "### Test"
+        },
+        {
+            "id": "headers-6",
+            "out": "#### Test"
+        },
+        {
+            "id": "headers-7",
+            "out": "##### Test"
+        },
+        {
+            "id": "headers-8",
+            "out": "###### Test"
+        },
+        {
+            "id": "headers-9",
+            "out": ""
+        },
+        {
+            "id": "headers-10",
+            "out": ""
+        },
+        {
+            "id": "headers-11",
+            "out": ""
+        },
+        {
+            "id": "headers-12",
+            "out": "\\# Test\n======="
+        },
+        {
+            "id": "headers-13",
+            "out": "\\# Test #\n========="
+        },
+        {
+            "id": "headers-14",
+            "out": "### Mismatched Tags"
+        },
+        {
+            "id": "spans-1",
+            "out": "*Test*"
+        },
+        {
+            "id": "spans-2",
+            "out": "*Test*"
+        },
+        {
+            "id": "spans-3",
+            "out": "**Test**"
+        },
+        {
+            "id": "spans-4",
+            "out": "**Test**"
+        },
+        {
+            "id": "spans-5",
+            "out": "*Test*"
+        },
+        {
+            "id": "spans-6",
+            "out": "*Italic* and a __bold__"
+        },
+        {
+            "id": "spans-7",
+            "out": "_Test_"
+        },
+        {
+            "id": "spans-8",
+            "out": "__Test__"
+        },
+        {
+            "id": "spans-9",
+            "out": "__Test__"
+        },
+        {
+            "id": "spans-10",
+            "out": "<span>Test</span>"
+        },
+        {
+            "id": "spans-11",
+            "out": "**Bold** *Italic*"
+        },
+        {
+            "id": "spans-12",
+            "out": "**Bold***Italic*"
+        },
+        {
+            "id": "spans-13",
+            "out": "*This is **a test***"
+        },
+        {
+            "id": "spans-14",
+            "out": "*This is* **a** test"
+        },
+        {
+            "id": "spans-15",
+            "out": "Emphasis with no text **preserves** spaces."
+        },
+        {
+            "id": "spans-16",
+            "out": "Emphasis discards line breaks"
+        },
+        {
+            "id": "spans-17",
+            "out": "Emphasis preserves  \nHTML breaks"
+        },
+        {
+            "id": "consecutive-spans-1",
+            "out": "*FooBar*"
+        },
+        {
+            "id": "consecutive-spans-2",
+            "out": "*FooBar*"
+        },
+        {
+            "id": "consecutive-spans-3",
+            "out": "*FooBarFoo*"
+        },
+        {
+            "id": "consecutive-spans-4",
+            "out": "**FooBar**"
+        },
+        {
+            "id": "consecutive-spans-5",
+            "out": "**FooBar**"
+        },
+        {
+            "id": "consecutive-spans-6",
+            "out": "**FooBarFoo**"
+        },
+        {
+            "id": "consecutive-spans-7",
+            "out": "*Foo* *Bar*"
+        },
+        {
+            "id": "consecutive-spans-8",
+            "out": "**Foo** **Bar**"
+        },
+        {
+            "id": "consecutive-spans-9",
+            "out": "**FooBar***Foo*"
+        },
+        {
+            "id": "consecutive-spans-10",
+            "out": " **hello**"
+        },
+        {
+            "id": "consecutive-spans-11",
+            "out": "**hello**"
+        },
+        {
+            "id": "consecutive-spans-12",
+            "out": "**ab**"
+        },
+        {
+            "id": "consecutive-spans-13",
+            "out": "**ab**"
+        },
+        {
+            "id": "consecutive-spans-14",
+            "out": "**a![](b.png)c**"
+        },
+        {
+            "id": "consecutive-spans-15",
+            "out": "*Foo  \nBar*"
+        },
+        {
+            "id": "consecutive-spans-16",
+            "out": "**a*b*c**"
+        },
+        {
+            "id": "consecutive-spans-17",
+            "out": "***ab***"
+        },
+        {
+            "id": "consecutive-spans-18",
+            "out": " _a_ __b__"
+        },
+        {
+            "id": "consecutive-spans-19",
+            "out": "- **ab**"
+        },
+        {
+            "id": "consecutive-spans-20",
+            "out": "**ac**"
+        },
+        {
+            "id": "consecutive-spans-21",
+            "out": "**bc**"
+        },
+        {
+            "id": "consecutive-spans-22",
+            "out": "`<b>a</b><b>b</b>`"
+        },
+        {
+            "id": "nesting-1",
+            "out": "<span><span>Test</span></span>"
+        },
+        {
+            "id": "script-1",
+            "out": "<script>alert('test');</script>"
+        },
+        {
+            "id": "image-1",
+            "out": "![alt text](/path/img.jpg \"Title\")"
+        },
+        {
+            "id": "anchor-1",
+            "out": "<http://modernnerd.net>"
+        },
+        {
+            "id": "anchor-2",
+            "out": "[Modern Nerd](http://modernnerd.net \"Title\")"
+        },
+        {
+            "id": "anchor-3",
+            "out": "[Modern Nerd](http://modernnerd.net \"Title\") [Modern Nerd](http://modernnerd.net \"Title\")"
+        },
+        {
+            "id": "anchor-4",
+            "out": "[### Modern Nerd](http://modernnerd.net)"
+        },
+        {
+            "id": "anchor-5",
+            "out": "The [Modern Nerd ](http://modernnerd.net)(MN)"
+        },
+        {
+            "id": "anchor-6",
+            "out": "[![alt text](/path/img.jpg \"Title\")](http://modernnerd.net/ \"Title\")"
+        },
+        {
+            "id": "anchor-7",
+            "out": "[![alt text](/path/img.jpg \"Title\") Test](http://modernnerd.net/ \"Title\")"
+        },
+        {
+            "id": "anchor-8",
+            "out": "<a>Test</a>"
+        },
+        {
+            "id": "anchor-9",
+            "out": "<a href=\"\">Test</a>"
+        },
+        {
+            "id": "anchor-10",
+            "out": "[Test](#nerd \"Title\")"
+        },
+        {
+            "id": "anchor-11",
+            "out": "[Test](#nerd)"
+        },
+        {
+            "id": "anchor-12",
+            "out": "Test"
+        },
+        {
+            "id": "anchor-13",
+            "out": "Test"
+        },
+        {
+            "id": "anchor-14",
+            "out": "[Test](#nerd \"Title\")"
+        },
+        {
+            "id": "anchor-15",
+            "out": "[Test](#nerd)"
+        },
+        {
+            "id": "anchor-16",
+            "out": "[test](test)"
+        },
+        {
+            "id": "anchor-17",
+            "out": "[google.com](google.com)"
+        },
+        {
+            "id": "anchor-18",
+            "out": "<https://www.google.com>"
+        },
+        {
+            "id": "anchor-19",
+            "out": "<ftp://files.example.com>"
+        },
+        {
+            "id": "anchor-20",
+            "out": "<https://example.com/?a=1&b=2>"
+        },
+        {
+            "id": "anchor-21",
+            "out": "<https://example.com/?a=1&b=foo%2Fbar>"
+        },
+        {
+            "id": "anchor-22",
+            "out": "<https://example.com/caf%C3%A9>"
+        },
+        {
+            "id": "anchor-23",
+            "out": "<https://example.com/a%20b>"
+        },
+        {
+            "id": "anchor-24",
+            "out": "<https://example.com/a%2fb>"
+        },
+        {
+            "id": "anchor-25",
+            "out": "[https://example.com/?q=a b](https://example.com/?q=a+b)"
+        },
+        {
+            "id": "anchor-26",
+            "out": "<https://example.com/%3Cb%3E>"
+        },
+        {
+            "id": "anchor-27",
+            "out": "<https://example.com/a_b%2Ac>"
+        },
+        {
+            "id": "anchor-28",
+            "out": "<https://example.com/a%5Fb>"
+        },
+        {
+            "id": "anchor-29",
+            "out": "[https://example.com/a\\_b](https://example.com/a%5C_b)"
+        },
+        {
+            "id": "anchor-30",
+            "out": "[https://example.com/&lt;b&gt;](https://example.com/%26lt;b%26gt;)"
+        },
+        {
+            "id": "anchor-31",
+            "out": "[https://example.com/*foo*](https://example.com/%2Afoo%2A)"
+        },
+        {
+            "id": "anchor-32",
+            "out": "[https://example.com/a  \nb](https://example.com/a%20%20%0Ab)"
+        },
+        {
+            "id": "anchor-33",
+            "out": "[https://example.com/a\nb](https://example.com/a%0Ab)"
+        },
+        {
+            "id": "anchor-34",
+            "out": "<https://example.com/%60>"
+        },
+        {
+            "id": "anchor-35",
+            "out": "[https://example.com/&#96;](https://example.com/%26%2396;)"
+        },
+        {
+            "id": "anchor-36",
+            "out": "<https://example.com/&%2396;>"
+        },
+        {
+            "id": "anchor-37",
+            "out": "<test@example.com>"
+        },
+        {
+            "id": "anchor-38",
+            "out": "<test+foo@example.bar-baz.com>"
+        },
+        {
+            "id": "anchor-39",
+            "out": "[https://www.google.com](https://www.google.com)"
+        },
+        {
+            "id": "anchor-40",
+            "out": "[Google](https://www.google.com)"
+        },
+        {
+            "id": "anchor-41",
+            "out": "[google.com](google.com)"
+        },
+        {
+            "id": "anchor-42",
+            "out": "[test@example.com](mailto:test@example.com)"
+        },
+        {
+            "id": "zero-link-destination-1",
+            "out": "[Test](0)"
+        },
+        {
+            "id": "zero-link-destination-2",
+            "out": "[Test](0 \"Title\")"
+        },
+        {
+            "id": "zero-link-destination-3",
+            "out": "[Test](0)"
+        },
+        {
+            "id": "zero-link-destination-4",
+            "out": "[Test](0 \"Title\")"
+        },
+        {
+            "id": "horizontal-rule-1",
+            "out": "---"
+        },
+        {
+            "id": "horizontal-rule-2",
+            "out": "---"
+        },
+        {
+            "id": "horizontal-rule-3",
+            "out": "---"
+        },
+        {
+            "id": "horizontal-rule-4",
+            "out": "---"
+        },
+        {
+            "id": "horizontal-rule-5",
+            "out": "Test\n\n---"
+        },
+        {
+            "id": "lists-1",
+            "out": "- Item A\n- Item B\n- Item C"
+        },
+        {
+            "id": "lists-2",
+            "out": "- Item A\n- Item B"
+        },
+        {
+            "id": "lists-3",
+            "out": "- ###  Item A\n    \n    Description\n- Item B"
+        },
+        {
+            "id": "lists-4",
+            "out": "* First\n* Second"
+        },
+        {
+            "id": "lists-5",
+            "out": "1. Item A\n2. Item B"
+        },
+        {
+            "id": "lists-6",
+            "out": "1. Item A\n2. Item B"
+        },
+        {
+            "id": "lists-7",
+            "out": "1. Item A\n2. Item B"
+        },
+        {
+            "id": "lists-8",
+            "out": "1. ###  Item A\n    \n    Description\n2. Item B"
+        },
+        {
+            "id": "lists-9",
+            "out": "120. Item A\n121. Item B"
+        },
+        {
+            "id": "lists-10",
+            "out": "0. Item A\n1. Item B"
+        },
+        {
+            "id": "lists-11",
+            "out": "- first item of first list\n- second item of first list\n\n* first item of second list"
+        },
+        {
+            "id": "nested-lists-1",
+            "out": "- Item A\n- Item B\n    - Nested A\n    - Nested B\n- Item C"
+        },
+        {
+            "id": "nested-lists-2",
+            "out": "- Item A\n    1. Nested A\n- Item B"
+        },
+        {
+            "id": "nested-lists-3",
+            "out": "1. Item A\n    - Nested A\n2. Item B"
+        },
+        {
+            "id": "complex-nested-lists-1",
+            "out": "- Item A\n- Item B \n    - Nested A\n    - Nested B \n        - Subnested A\n        - Subnested B\n- Item C"
+        },
+        {
+            "id": "complex-nested-lists-2",
+            "out": "* Item A\n* ## Item B\n    \n    Paragraph Item B\n    \n    \n    * Nested A\n    * Nested B \n        * Subnested A\n        * Subnested B\n* Item C"
+        },
+        {
+            "id": "complex-nested-lists-3",
+            "out": "* Item A\n* ## Item B\n    \n    Paragraph Item B\n    \n    \n    * Nested A\n    * ## Nested B\n        \n        Paragraph Nested B\n        \n        \n        * Subnested A\n        * Subnested B \n            * Subsubnested A\n            * ## Subsubnested B\n                \n                Paragraph Subsubnested B\n                \n                \n                * Subsubsubnested A\n                * Subsubsubnested B\n* Item C"
+        },
+        {
+            "id": "complex-nested-lists-4",
+            "out": "* Item A\n* Item B \n    * Nested A\n    * Nested B \n        * Subnested A\n        * Subnested B \n            * Subsubnested A\n            * Subsubnested B \n                * Subsubsubnested A\n                * Subsubsubnested B\n* Item C"
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-1",
+            "out": "1. A\n<span></span>3. B\ntext5. C"
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-2",
+            "out": "1. A\n*x*3. B\n*y*5. C"
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-3",
+            "out": "1. A\n2. B\n3. C"
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-4",
+            "out": "1. A\n2. B\n    1. N1\n    2. N2\n3. C"
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-5",
+            "out": "- A\n    * N1\n    * N2\n- B\n\n* C\n* D"
+        },
+        {
+            "id": "list-like-things-which-arent-lists-1",
+            "out": "120\\."
+        },
+        {
+            "id": "list-like-things-which-arent-lists-2",
+            "out": "120\\."
+        },
+        {
+            "id": "list-like-things-which-arent-lists-3",
+            "out": "120.00"
+        },
+        {
+            "id": "list-like-things-which-arent-lists-4",
+            "out": "120.00 USD"
+        },
+        {
+            "id": "zero-table-caption-at-top-1",
+            "out": "0\n\n| A |\n|---|\n\n| B |\n|---|"
+        },
+        {
+            "id": "zero-table-caption-at-bottom-1",
+            "out": "| A |\n|---|\n\n0\n\n| B |\n|---|"
+        },
+        {
+            "id": "tables-1",
+            "out": "| A |\n|---|"
+        },
+        {
+            "id": "tables-2",
+            "out": "| A |\n|---|"
+        },
+        {
+            "id": "tables-3",
+            "out": "| A | B |\n|---|---|\n| a | b |\n| c | d |"
+        },
+        {
+            "id": "tables-4",
+            "out": "| A | B |\n|---|---|\n| a | `foo` |"
+        },
+        {
+            "id": "tables-5",
+            "out": "| A | B |\n|---|---|\n| a | *foo*bar |"
+        },
+        {
+            "id": "tables-6",
+            "out": "| A | B |\n|---|---|\n| a | foo  bar |"
+        },
+        {
+            "id": "tables-7",
+            "out": "| [link](http://example.com) |\n|---|"
+        },
+        {
+            "id": "tables-8",
+            "out": "| A |\n|---|\n| a \\| b |"
+        },
+        {
+            "id": "tables-9",
+            "out": "| A |\n|---|\n| a ][ b |"
+        },
+        {
+            "id": "tables-10",
+            "out": "| A |\n|---|\n| [https://example.com/a&#124;b](https://example.com/a&#124;b) |"
+        },
+        {
+            "id": "tables-11",
+            "out": "Cap\n\n| A |\n|---|"
+        },
+        {
+            "id": "tables-12",
+            "out": "| A |\n|---|\n\nCap"
+        },
+        {
+            "id": "tables-13",
+            "out": "| A |\n|---|"
+        },
+        {
+            "id": "tables-14",
+            "out": "| A |\n|:--|"
+        },
+        {
+            "id": "tables-15",
+            "out": "| A |\n|--:|"
+        },
+        {
+            "id": "tables-16",
+            "out": "| A |\n|:-:|"
+        },
+        {
+            "id": "tables-17",
+            "out": "| A |\n|---|"
+        },
+        {
+            "id": "tables-18",
+            "out": "|  | Batman | Robin | The Flash | Kid Flash |\n|---|---|---|---|---|\n| Skill | Smarts | Dex, acrobat | Super speed | Super speed |"
+        },
+        {
+            "id": "code-samples-1",
+            "out": "`<p>Some sample HTML</p>`"
+        },
+        {
+            "id": "code-samples-2",
+            "out": "`<p>Some sample HTML</p><p>And another line</p>`"
+        },
+        {
+            "id": "code-samples-3",
+            "out": "`` ` ``"
+        },
+        {
+            "id": "code-samples-4",
+            "out": "`test`"
+        },
+        {
+            "id": "code-samples-5",
+            "out": "`test `` test`"
+        },
+        {
+            "id": "code-samples-6",
+            "out": "``test` `test``"
+        },
+        {
+            "id": "code-samples-7",
+            "out": "`<p>Some sample HTML</p><p>And another line</p>`\n\nParagraph after code."
+        },
+        {
+            "id": "code-samples-8",
+            "out": "`#sidebar h1 {    font-size: 1.5em;    font-weight: bold;}`"
+        },
+        {
+            "id": "code-samples-9",
+            "out": "`#sidebar h1 {    font-size: 1.5em;    font-weight: bold;}`"
+        },
+        {
+            "id": "code-samples-10",
+            "out": "```\n<p>Some sample HTML</p>\n```"
+        },
+        {
+            "id": "code-samples-11",
+            "out": "```php\n<?php //Some php code ?>\n```"
+        },
+        {
+            "id": "code-samples-12",
+            "out": "```php\n<?php //Some multiline php code\n$myVar = 2; ?>\n```"
+        },
+        {
+            "id": "code-samples-13",
+            "out": "```\n<p>Multiline HTML</p>\n<p>Here's the second line</p>\n```"
+        },
+        {
+            "id": "code-samples-14",
+            "out": "```\n<p>Multiline HTML</p>\n<p>Here's the second line</p>\n```\n\nline"
+        },
+        {
+            "id": "code-samples-15",
+            "out": "```\na\nb\n```"
+        },
+        {
+            "id": "code-samples-16",
+            "out": "```php\na\n```"
+        },
+        {
+            "id": "code-samples-17",
+            "out": "```\na\n\n```"
+        },
+        {
+            "id": "code-samples-18",
+            "out": "```\n```"
+        },
+        {
+            "id": "code-samples-19",
+            "out": "- ```\n    a\n    ```"
+        },
+        {
+            "id": "code-samples-20",
+            "out": "> ```\n> a\n> ```"
+        },
+        {
+            "id": "preformat-1",
+            "out": "```\ntest\ntest\ntest\n```"
+        },
+        {
+            "id": "preformat-2",
+            "out": "```\ntest\ntest\ntest\n```"
+        },
+        {
+            "id": "preformat-3",
+            "out": "```\ntest\n\ttab\n```"
+        },
+        {
+            "id": "preformat-4",
+            "out": "```\n  one line with spaces  \n```"
+        },
+        {
+            "id": "preformat-5",
+            "out": "```\n```"
+        },
+        {
+            "id": "preformat-6",
+            "out": "```\n```\n\n```\n```"
+        },
+        {
+            "id": "preformat-7",
+            "out": "```\n```"
+        },
+        {
+            "id": "preformat-8",
+            "out": "```\nfoo\n```"
+        },
+        {
+            "id": "preformat-9",
+            "out": "```\nfoo\n```"
+        },
+        {
+            "id": "preformat-10",
+            "out": "```\nfoo\n```"
+        },
+        {
+            "id": "preformat-11",
+            "out": "```\nfoo\n```"
+        },
+        {
+            "id": "preformat-12",
+            "out": "```\n\nfoo\n```"
+        },
+        {
+            "id": "preformat-13",
+            "out": "```\n\n```"
+        },
+        {
+            "id": "preformat-14",
+            "out": "```\n\n\n```"
+        },
+        {
+            "id": "preformat-15",
+            "out": "```\n```\n\n```\n```"
+        },
+        {
+            "id": "preformat-16",
+            "out": "```\none\ntwo\nthree\n```\n\nline"
+        },
+        {
+            "id": "preformat-17",
+            "out": "```\ntest with attributes\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-1",
+            "out": "```\na </pre> b\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-2",
+            "out": "```\nx <pre foo y\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-3",
+            "out": "```\na </code> b\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-4",
+            "out": "```\na </pre> b\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-5",
+            "out": "`a <code x> b`"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-6",
+            "out": "<div><code>a &#60;&#47;code&#62; b</code></div>"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-7",
+            "out": "```\nx\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-8",
+            "out": "`x`"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-1",
+            "out": "```\n</body>\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-2",
+            "out": "```\n</html>\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-3",
+            "out": "```\n</head></body></html>\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-4",
+            "out": "```\n<html><body>\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-5",
+            "out": "a `</body></html>`"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-6",
+            "out": "```\n<!DOCTYPE html>\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-7",
+            "out": "```\n<!DOCTYPE html></html>\n```"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-8",
+            "out": "Use `<!DOCTYPE html` first.\n\na &gt; b"
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-9",
+            "out": "x\n\n<!-- </body> -->"
+        },
+        {
+            "id": "nested-code-1",
+            "out": "```\na\n```"
+        },
+        {
+            "id": "nested-code-2",
+            "out": "```\n```"
+        },
+        {
+            "id": "nested-code-3",
+            "out": "```\nabc\n```"
+        },
+        {
+            "id": "nested-code-4",
+            "out": "```\na\n```"
+        },
+        {
+            "id": "nested-code-5",
+            "out": "```\na`b`\n```"
+        },
+        {
+            "id": "nested-code-6",
+            "out": "`` `a` ``"
+        },
+        {
+            "id": "nested-code-7",
+            "out": "`a<li>b</li>`"
+        },
+        {
+            "id": "nested-code-8",
+            "out": "<div><code>ab</code></div>"
+        },
+        {
+            "id": "nested-code-9",
+            "out": "<div><code>a&#60;b&#62;</code></div>"
+        },
+        {
+            "id": "code-span-containing-backticks-1",
+            "out": "``a` <script>alert(1)</script> `b``"
+        },
+        {
+            "id": "code-span-containing-backticks-2",
+            "out": "```a` <script>alert(1)</script> ``b```"
+        },
+        {
+            "id": "code-span-containing-backticks-3",
+            "out": "`` `a ``"
+        },
+        {
+            "id": "code-span-containing-backticks-4",
+            "out": "`` a` ``"
+        },
+        {
+            "id": "code-span-containing-backticks-5",
+            "out": "` `` `"
+        },
+        {
+            "id": "code-span-containing-backticks-6",
+            "out": "`  a  `"
+        },
+        {
+            "id": "code-span-containing-backticks-7",
+            "out": "`  `"
+        },
+        {
+            "id": "code-span-containing-backticks-8",
+            "out": "`` a`b` ``"
+        },
+        {
+            "id": "code-span-containing-backticks-9",
+            "out": "x ``a` ````**b**`` y"
+        },
+        {
+            "id": "code-block-containing-fences-1",
+            "out": "````\na\n```\n<script>alert(1)</script>\n````"
+        },
+        {
+            "id": "code-block-containing-fences-2",
+            "out": "``````\na\n   `````\n<script>alert(1)</script>\n``````"
+        },
+        {
+            "id": "code-block-containing-fences-3",
+            "out": "````\na\n```\n<script>alert(1)</script>\n````"
+        },
+        {
+            "id": "code-block-containing-fences-4",
+            "out": "````php\na\n```\n<script>alert(1)</script>\n````"
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-1",
+            "out": "```\n`a` <script>alert(1)</script> `b`\n```"
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-2",
+            "out": "```\n`a`\n\n<script>alert(1)</script>\n\n`b`\n```"
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-3",
+            "out": "````\n```\na\n```\n<script>alert(1)</script>\n```\nb\n```\n````"
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-4",
+            "out": "```\na<script>alert(1)</script>b\n```"
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-5",
+            "out": "```\na = 1\nb = 2\n```"
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-6",
+            "out": "```\n<span>1</span>a\n```"
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-7",
+            "out": "```\n<script>alert(1)</script>\n```"
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-1",
+            "out": "<span>x</span>\n\n```\n<script>alert(1)</script>\n```"
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-2",
+            "out": "x\n\n```\n<script>alert(1)</script>\n```"
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-3",
+            "out": "x\n\n```\n<script>alert(1)</script>\n```"
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-4",
+            "out": "- x\n    \n    ```\n    <script>alert(1)</script>\n    ```"
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-5",
+            "out": "<div>\n\n```\n<script>alert(1)</script>\n```\n\n</div>"
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-6",
+            "out": "x\n\n```\n<script>alert(1)</script>\n```"
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-7",
+            "out": "T\n\n```\n<script>alert(1)</script>\n```"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-1",
+            "out": "![](a.png)\n\n### A new header"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-2",
+            "out": "![](a.png)\n\nParagraph"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-3",
+            "out": "[![](a.png)](b.html)\n\n### A new header"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-4",
+            "out": "> ![](a.png)\n> \n> Paragraph"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-5",
+            "out": "![](a.png)\n\n---"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-6",
+            "out": "**bold**\n\nP"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-7",
+            "out": "<span>x</span>\n\nH\n="
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-8",
+            "out": "![](a.png)\n\nP"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-9",
+            "out": "![](a.png)\n\nP"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-10",
+            "out": "- a\n    \n    b\n- c"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-11",
+            "out": "1. item\n    \n    ### H"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-12",
+            "out": "1. a\n    \n    ---"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-13",
+            "out": "- a\n    - b"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-14",
+            "out": "![](a.png)\n\n```\ncode\n```"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-15",
+            "out": "![](a.png)\n\n> q"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-16",
+            "out": "![](a.png)  \n\nH\n="
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-17",
+            "out": "<div>ab\n\n</div>"
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-18",
+            "out": "[ab](u)"
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-1",
+            "out": "&#96; `<script>alert(1)</script>`"
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-2",
+            "out": "\\&#96; and `a`"
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-3",
+            "out": "`a` `b`"
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-4",
+            "out": "`a` `b`"
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-5",
+            "out": "x y `a`"
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-6",
+            "out": "![&#96;](x%60 \"&#96;\") and `a`"
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-7",
+            "out": "[&#96;](x%60 \"&#96;\") and `a`"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-1",
+            "out": "<div><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code></div>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-2",
+            "out": "<div>Use <code>foo&#40;&#41;</code> here\n\n</div>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-3",
+            "out": "<table><tr><td><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code></td></tr></table>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-4",
+            "out": "<address>x</address><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-5",
+            "out": "<a id=\"x\">  \n<code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code></a>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-6",
+            "out": "<!-- ` --><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-7",
+            "out": "<body class=\"home\">Use <code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-8",
+            "out": "<html lang=\"en\"><body>Use <code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-9",
+            "out": "a\n\n<param name=\"x\"></param><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-10",
+            "out": "a\n\n<section><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code></section>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-11",
+            "out": "a\n\n<style>b{}\n\nc{}</style><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-12",
+            "out": "<!-- a b --><code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-13",
+            "out": "<div>a\n\nUse `foo()`\n\n</div>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-14",
+            "out": "<div>a\n\n<div>Use <code>foo&#40;&#41;</code></div></div>"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-15",
+            "out": "`<script>alert(1)</script>`"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-16",
+            "out": "<span>x</span> y `<script>alert(1)</script>`"
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-17",
+            "out": "<div>\n\n```\n<script>alert(1)</script>\n```\n\n</div>"
+        },
+        {
+            "id": "attributes-of-raw-html-stay-encoded-1",
+            "out": "<span title=\"&quot; onmouseover=&quot;alert(1)\">x</span>"
+        },
+        {
+            "id": "attributes-of-raw-html-stay-encoded-2",
+            "out": "<a title=\"&quot; onmouseover=&quot;alert(1)\">x</a>"
+        },
+        {
+            "id": "attributes-of-raw-html-stay-encoded-3",
+            "out": "<div title=\"&quot;&#96;\">*x* &amp; &lt;y&gt;</div>"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-1",
+            "out": "[x](u \"t&quot;) &lt;b&gt; &#91;l&#93;(v) &#92;\")"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-2",
+            "out": "[x](u \"AT&amp;T &amp;lt; &#42;&#42;b&#42;&#42; &#95;c&#95;\")"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-3",
+            "out": "[x](u%29%20%3Cb%3E)"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-4",
+            "out": "[x](u%29%22%5Bl%5D%28v%29%5C%2A%2Ab%2A%2A)"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-5",
+            "out": "[x](u%20v \"t\")"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-6",
+            "out": "[x](https://example.com/a_(b)?c=d&e=f#g)"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-7",
+            "out": "[x](%28%28%28%28a%29%29%29%29)"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-8",
+            "out": "<http://%5B::1%5D/>"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-9",
+            "out": "[!--@example.com](mailto:!--@example.com)"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-10",
+            "out": "![a&#93;(v) &lt;b&gt;](u%20v%29 \"&quot;\")"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-11",
+            "out": "![&#91;a&#93;](a_(b).png)"
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-12",
+            "out": "![a](<> \"b c\")"
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-1",
+            "out": "- a  \n    `- b`"
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-2",
+            "out": "- a  \n    \\- b"
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-3",
+            "out": "- a  \n    \\- b"
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-4",
+            "out": "- a  \n    `- b`"
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-5",
+            "out": "a\\\\\n`b`"
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-6",
+            "out": "\\ `a` and `b`"
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-7",
+            "out": "\\\\`a`"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-1",
+            "out": "<span>x</span>\n\n> ```\n> <script>alert(1)</script>\n> ```"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-2",
+            "out": "[x](u)\n\n> ```\n> <script>alert(1)</script>\n> ```"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-3",
+            "out": "<address>x</address>\n\n- `<script>alert(1)</script>`"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-4",
+            "out": "<div>\n\n- `<script>alert(1)</script>`\n\n</div>"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-5",
+            "out": "- <address>x</address>\n    \n    \n    - `a`"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-6",
+            "out": "- a  \n    \n    ```\n    b\n    ```"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-7",
+            "out": "<div>x</div>\n\n| h |\n|---|\n| <code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code> |"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-8",
+            "out": "1. a\n1. b"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-9",
+            "out": "x\n\n- a\n\n> q\n\n```\np\n```"
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-10",
+            "out": "- a\n    - b `c`"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-1",
+            "out": "*<pre>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</pre>*"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-2",
+            "out": "[<pre>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</pre>](u)"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-3",
+            "out": "<pre>a&#10;b</pre>\n------------------"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-4",
+            "out": "**<pre>&#10;&#10;foo</pre>**"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-5",
+            "out": "- - <pre>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</pre>"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-6",
+            "out": "- - a\n    - <pre>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</pre>"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-7",
+            "out": "- - <pre>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</pre>"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-8",
+            "out": "- - <details>a</details>\n    - <code>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</code>"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-9",
+            "out": "<menu>\n\n1. <pre>&#60;script&#62;alert&#40;1&#41;&#60;&#47;script&#62;</pre>\n\n</menu>"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-10",
+            "out": "- a\n    - ```\n        a\n        ```"
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-11",
+            "out": "| h |\n|---|\n| <pre>a&#10;b</pre> and <code>c&#124;d</code> |"
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-1",
+            "out": "Wrap it in `<?php` and `?>`, then call `echo`."
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-2",
+            "out": "a  \n`foo()`"
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-3",
+            "out": "<span class=\"label\">Note:</span> run `cmd`"
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-4",
+            "out": "a `b`"
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-5",
+            "out": "```\na = 1\n```"
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-6",
+            "out": "Use `x()`"
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-7",
+            "out": "x\n\n| h |\n|---|\n| *s* and `c` |"
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-1",
+            "out": "`<b>`"
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-2",
+            "out": "<div><code>&#60;b&#62;</code></div>"
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-3",
+            "out": "<div>a  \n<code>&#60;b&#62;</code></div>"
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-4",
+            "out": "<div><span>a</span> and <code>&#60;b&#62;</code></div>"
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-1",
+            "out": "`a|**b**`  \n-\\|-"
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-2",
+            "out": "`a|**b**`  \n-&#124;-"
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-3",
+            "out": "a \\| b \\\\\\| c"
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-4",
+            "out": "| a \\| b \\\\\\| c |\n|---|\n| `d\\|e` |"
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-1",
+            "out": "- ```\n    a\n    **b**\n    ```"
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-2",
+            "out": "1. ```\n    a\n    ```"
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-3",
+            "out": "999999999. a"
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-4",
+            "out": "1. a"
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-5",
+            "out": "100. a\n     \n     ```\n     b\n     ```"
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-6",
+            "out": "99. a\n    \n    ```\n    b\n    ```"
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-7",
+            "out": "- y\nt\n\n1. ```\n    a\n    ```"
+        },
+        {
+            "id": "line-breaks-in-attributes-do-not-start-new-lines-1",
+            "out": "a ![b c](i%0A.png \"d e\")"
+        },
+        {
+            "id": "line-breaks-in-attributes-do-not-start-new-lines-2",
+            "out": "[t](u \"d e\")"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-1",
+            "out": "| h |\n|---|\n| <span>s</span> and <code>c</code> |"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-2",
+            "out": "| h |\n|---|\n| s and `c` |"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-3",
+            "out": "| h |\n|---|\n| <code>c</code> |"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-4",
+            "out": "> | <code>c</code>"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-5",
+            "out": "<code>a</code>\n\n<pre>b</pre>\n\n> | c"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-6",
+            "out": "`a`\n\n> <td>c</td>"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-7",
+            "out": "<code>a</code>\n\n<!-- x -->| c |\n|---|"
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-8",
+            "out": "> a\n> \n> | b |\n> |---|\n> \n> <code>c&#124;d</code>"
+        },
+        {
+            "id": "code-language-cannot-end-the-info-string-1",
+            "out": "```x\na\n```"
+        },
+        {
+            "id": "code-language-cannot-end-the-info-string-2",
+            "out": "```php\na\n```"
+        },
+        {
+            "id": "code-language-cannot-end-the-info-string-3",
+            "out": "```ab\na\n```"
+        },
+        {
+            "id": "blockquotes-1",
+            "out": "> Something I said?"
+        },
+        {
+            "id": "blockquotes-2",
+            "out": "> > Something I said?"
+        },
+        {
+            "id": "blockquotes-3",
+            "out": "> Something I said?\n> \n> Why, yes it was!"
+        },
+        {
+            "id": "malformed-html-1",
+            "out": "`<p>Some sample HTML</p>`"
+        },
+        {
+            "id": "malformed-html-2",
+            "out": "***Strong italic*** Regular text"
+        },
+        {
+            "id": "html5-tags-are-preserved-1",
+            "out": "<article>Some stuff</article>"
+        },
+        {
+            "id": "strip-unmarkdownable-1",
+            "out": "Span"
+        },
+        {
+            "id": "strip-comments-1",
+            "out": "Test"
+        },
+        {
+            "id": "strip-comments-2",
+            "out": "Test"
+        },
+        {
+            "id": "strip-comments-3",
+            "out": "Test"
+        },
+        {
+            "id": "strip-comments-4",
+            "out": "Test"
+        },
+        {
+            "id": "preserve-comments-1",
+            "out": "Test\n\n<!-- more -->"
+        },
+        {
+            "id": "preserve-comments-2",
+            "out": "Test\n\n<!-- more -->"
+        },
+        {
+            "id": "preserve-comments-3",
+            "out": "<!-- Test comment -->Test\n\n<!-- Test comment -->"
+        },
+        {
+            "id": "comment-matching-encoding-hint-is-preserved-1",
+            "out": "<!--?xml encoding=\"UTF-8\"-->café"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-1",
+            "out": "a"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-2",
+            "out": "a"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-3",
+            "out": "a<!-- b- -->"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-4",
+            "out": "ac"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-5",
+            "out": "a"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-6",
+            "out": "a\\ <!-- b -->"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-7",
+            "out": "`a`<!-- c -->b"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-8",
+            "out": "a<!-- <img src=\"x\"> -->"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-9",
+            "out": "a<!-- <img src=\"x\"> -->"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-10",
+            "out": "### <!-- <img src=\"x\"> -->"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-11",
+            "out": "- a<!-- b c -->"
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-12",
+            "out": "a<!-- b \t c -->"
+        },
+        {
+            "id": "preserve-comment-order-1",
+            "out": "<!-- 1 --><!-- 2 -->Test\n\n<!-- 3 -->"
+        },
+        {
+            "id": "preserve-whitespace-1",
+            "out": "[google.com](google.com) `test`"
+        },
+        {
+            "id": "delete-blank-p-1",
+            "out": ""
+        },
+        {
+            "id": "delete-blank-p-2",
+            "out": ""
+        },
+        {
+            "id": "divs-1",
+            "out": "<div>Hello</div><div>World</div>"
+        },
+        {
+            "id": "divs-2",
+            "out": "Hello\n\nWorld"
+        },
+        {
+            "id": "divs-3",
+            "out": "Hello\n\nWorld"
+        },
+        {
+            "id": "divs-4",
+            "out": "Paragraph\n\nHello\n\nWorld"
+        },
+        {
+            "id": "remove-nodes-1",
+            "out": ""
+        },
+        {
+            "id": "remove-nodes-2",
+            "out": ""
+        },
+        {
+            "id": "html-entities-1",
+            "out": "&amp;euro;"
+        },
+        {
+            "id": "html-entities-2",
+            "out": "`<p>Some sample HTML</p>`"
+        },
+        {
+            "id": "non-breaking-spaces-1",
+            "out": "This is a test and test"
+        },
+        {
+            "id": "non-breaking-spaces-2",
+            "out": "12,50  € total"
+        },
+        {
+            "id": "non-breaking-spaces-3",
+            "out": "12 € and 1 000"
+        },
+        {
+            "id": "non-breaking-spaces-4",
+            "out": "[a b](u) <span>c</span> <span>d</span>"
+        },
+        {
+            "id": "non-breaking-spaces-5",
+            "out": "- a b"
+        },
+        {
+            "id": "non-breaking-spaces-6",
+            "out": "foo   \nbar"
+        },
+        {
+            "id": "non-breaking-spaces-7",
+            "out": " - not a list"
+        },
+        {
+            "id": "non-breaking-spaces-8",
+            "out": ">  - not a list"
+        },
+        {
+            "id": "non-breaking-spaces-9",
+            "out": "-  - not a list\n-  - nor this"
+        },
+        {
+            "id": "non-breaking-spaces-10",
+            "out": " - not a list\n\n| a |\n|---|"
+        },
+        {
+            "id": "non-breaking-spaces-11",
+            "out": "120\\.\n\n\\-\n\na  \n\\+"
+        },
+        {
+            "id": "non-breaking-spaces-12",
+            "out": "**Total:** 12,50 €"
+        },
+        {
+            "id": "non-breaking-spaces-13",
+            "out": "a **x**b"
+        },
+        {
+            "id": "non-breaking-spaces-14",
+            "out": "a**b c**d"
+        },
+        {
+            "id": "non-breaking-spaces-15",
+            "out": "a b"
+        },
+        {
+            "id": "non-breaking-spaces-16",
+            "out": "a  *b*c*d*  e"
+        },
+        {
+            "id": "non-breaking-spaces-17",
+            "out": "a\n\nb"
+        },
+        {
+            "id": "non-breaking-spaces-18",
+            "out": "a\n\nb\n\nc"
+        },
+        {
+            "id": "non-breaking-spaces-19",
+            "out": "a\n\n```\nb\n```\n\n<table><tr><td>c</td></tr></table>"
+        },
+        {
+            "id": "non-breaking-spaces-20",
+            "out": "> q"
+        },
+        {
+            "id": "non-breaking-spaces-21",
+            "out": "line\n\n**bold**"
+        },
+        {
+            "id": "non-breaking-spaces-22",
+            "out": "- \n- a"
+        },
+        {
+            "id": "non-breaking-spaces-23",
+            "out": "| a |\n|---|\n|  |"
+        },
+        {
+            "id": "sanitization-1",
+            "out": "```\n<script type = \"text/javascript\"> function startTimer() { var tim = window.setTimeout(\"hideMessage()\", 5000) } </head> <body>\n```"
+        },
+        {
+            "id": "sanitization-2",
+            "out": "&gt; &gt; Look at me! &lt; &lt;"
+        },
+        {
+            "id": "sanitization-3",
+            "out": "&gt; &gt; **Look** at me! &lt; &lt;  \n&gt; Just look at me!"
+        },
+        {
+            "id": "sanitization-4",
+            "out": "Foo  \n\\--  \nBar  \nFoo--"
+        },
+        {
+            "id": "sanitization-5",
+            "out": "Foo  \n\\=  \nBar  \n\\===  \na = b  \n= =  \n=*x*"
+        },
+        {
+            "id": "sanitization-6",
+            "out": "Foo  \n \\==="
+        },
+        {
+            "id": "sanitization-7",
+            "out": "Foo\n\\=\nBar"
+        },
+        {
+            "id": "sanitization-8",
+            "out": "- Foo  \n    \\=\n- Bar  \n    \\---"
+        },
+        {
+            "id": "sanitization-9",
+            "out": "> Foo  \n> \\=  \n> Bar  \n> \\-"
+        },
+        {
+            "id": "sanitization-10",
+            "out": "Foo  \n\\=\n========"
+        },
+        {
+            "id": "sanitization-11",
+            "out": "- Foo  \n    \\=\n    \n    ```\n    x\n    ```"
+        },
+        {
+            "id": "sanitization-12",
+            "out": "Foo  \n\\---"
+        },
+        {
+            "id": "sanitization-13",
+            "out": "<div>Thanks  \n--  \nColin</div>"
+        },
+        {
+            "id": "sanitization-14",
+            "out": "<address>Thanks  \n=  \nColin</address>"
+        },
+        {
+            "id": "sanitization-15",
+            "out": "<u>Foo  \nBar</u>  \n\\="
+        },
+        {
+            "id": "sanitization-16",
+            "out": "- Foo  \n    \\-"
+        },
+        {
+            "id": "sanitization-17",
+            "out": "- Foo  \n    \\- Bar"
+        },
+        {
+            "id": "sanitization-18",
+            "out": "Foo  \n\\* Bar"
+        },
+        {
+            "id": "sanitization-19",
+            "out": "123456789\\) Foo and 1234567890) Bar!\n\n1\\. Platz in 'Das große Backen'"
+        },
+        {
+            "id": "sanitization-20",
+            "out": "\\+ Siri works well for TV and movies  \n\\- No 4K support"
+        },
+        {
+            "id": "sanitization-21",
+            "out": "You forgot the &lt;!--more--&gt; tag!"
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "league/html-to-markdown": "5.2.4"
+        },
+        "libxml": "2.9.14"
+    },
+    "group": "api",
+    "cases": [
+        {
+            "id": "canonical-navigation",
+            "out": {
+                "canonical": "<div a=\"&quot;\" title=\"\" z=\"2\"><br></br> foo<em>bar</em> </div>",
+                "raw": "<div a=\"&quot;\" title=\"\" z=\"2\"> foobar </div>",
+                "value": " foobar ",
+                "positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    4
+                ],
+                "detached": 0,
+                "ancestor": true,
+                "self_ancestor": false,
+                "next": "br",
+                "equal": true
+            }
+        },
+        {
+            "id": "registry",
+            "out": [
+                true,
+                true,
+                true,
+                "configured"
+            ]
+        },
+        {
+            "id": "recursive-options",
+            "out": [
+                {
+                    "a": {
+                        "b": 2,
+                        "c": [
+                            3,
+                            2
+                        ]
+                    },
+                    "old": true
+                },
+                {
+                    "new": 1,
+                    "custom": "set"
+                }
+            ]
+        },
+        {
+            "id": "null",
+            "out": ""
+        },
+        {
+            "id": "true",
+            "out": "1"
+        },
+        {
+            "id": "false",
+            "out": ""
+        },
+        {
+            "id": "integer",
+            "out": "-42"
+        },
+        {
+            "id": "float",
+            "out": "12.5"
+        },
+        {
+            "id": "string",
+            "out": "Oak"
+        },
+        {
+            "id": "list",
+            "out": {
+                "error": "Cannot coerce this value to string"
+            }
+        },
+        {
+            "id": "object",
+            "out": {
+                "error": "Cannot coerce this value to string"
+            }
+        },
+        {
+            "id": "stringable",
+            "out": "Oak"
+        }
+    ]
+}

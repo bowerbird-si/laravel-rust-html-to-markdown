@@ -23,139 +23,175 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 511
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-06
 
 [[ability]]
 id = "convert.core"
 upstream = "HtmlConverter::convert and __invoke handle empty input, plain text, entities, and reusable instances after errors"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#empty-input-1", "conformance/cases/upstream.json#plain-text-1", "conformance/cases/upstream.json#html-entities-1", "conformance/cases/edge.json#comment-only", "conformance/cases/edge.json#converter-failure"]
 core = true
 
 [[ability]]
 id = "convert.sanitize"
 upstream = "HtmlConverter::sanitize exact entity decode, doctype strip, wrapper tag order, and edge whitespace trim"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/edge.json#sanitize-edges", "conformance/cases/edge.json#sanitize-order", "conformance/cases/edge.json#sanitize-decodes-once", "conformance/cases/edge.json#attributed-body"]
 core = true
 
 [[ability]]
 id = "converter.text-and-paragraphs"
 upstream = "TextConverter and ParagraphConverter escaping, whitespace collapsing, blank paragraph removal, and U+00A0/U+2007/U+202F no-break spaces"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#plain-text-9", "conformance/cases/upstream.json#non-breaking-spaces-3", "conformance/cases/upstream.json#delete-blank-p-1"]
 core = true
 
 [[ability]]
 id = "converter.headers"
 upstream = "HeaderConverter supports h1-h6 in setext (default) and atx header_style, including inside blockquotes and with <br>"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#headers-1", "conformance/cases/upstream.json#headers-3", "conformance/cases/upstream.json#headers-8", "conformance/cases/upstream.json#sanitization-10", "conformance/cases/edge.json#bookstack-composed"]
 core = true
 
 [[ability]]
 id = "converter.emphasis"
 upstream = "EmphasisConverter handles em, i, strong, b with bold_style, italic_style, and adjacent sibling pre-conversion"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#spans-7", "conformance/cases/upstream.json#consecutive-spans-3", "conformance/cases/upstream.json#non-breaking-spaces-16"]
 core = true
 
 [[ability]]
 id = "converter.links"
-upstream = "LinkConverter and LinkSyntax handle anchors, titles, balanced parens depth 3, href='0', mailto:, use_autolinks, and strip_placeholder_links"
-status = "planned"
+upstream = "LinkConverter and LinkSyntax handle anchors, titles, balanced parens depth 3, href='0', email destinations, use_autolinks, and strip_placeholder_links"
+status = "covered"
+tests = ["conformance/cases/upstream.json#anchor-1", "conformance/cases/upstream.json#anchor-15", "conformance/cases/upstream.json#zero-link-destination-1", "conformance/cases/upstream.json#link-and-image-attributes-stay-inside-of-their-syntax-1"]
 core = true
 
 [[ability]]
 id = "converter.images"
 upstream = "ImageConverter handles img src, alt, title escaping, and titled images with empty destinations"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#image-1", "conformance/cases/upstream.json#link-and-image-attributes-stay-inside-of-their-syntax-2"]
 core = true
 
 [[ability]]
 id = "converter.lists"
 upstream = "ListBlockConverter and ListItemConverter handle ul, ol, nested lists, start attributes, list_item_style, and list_item_style_alternate"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#lists-11", "conformance/cases/upstream.json#list-items-are-numbered-by-what-was-output-before-them-1", "conformance/cases/upstream.json#nested-lists-1"]
 core = true
 
 [[ability]]
 id = "converter.blockquote"
 upstream = "BlockquoteConverter handles simple, multi-paragraph, heading, and nested blockquotes"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#blockquotes-1", "conformance/cases/upstream.json#headers-3"]
 core = true
 
 [[ability]]
 id = "converter.code"
 upstream = "CodeConverter, PreformattedConverter, and Backticks handle inline code, fenced blocks, shortest absent run, info strings, and raw-HTML fallback"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#code-span-containing-backticks-1", "conformance/cases/upstream.json#code-block-containing-fences-1", "conformance/cases/upstream.json#preformat-which-cannot-be-fenced-stays-as-html-1", "conformance/cases/upstream.json#code-language-cannot-end-the-info-string-1", "conformance/cases/edge.json#sample-pre-newlines"]
 core = true
 
 [[ability]]
 id = "converter.breaks-and-rules"
 upstream = "HardBreakConverter (<br>, hard_break option) and HorizontalRuleConverter (<hr>)"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#line-breaks-4", "conformance/cases/upstream.json#line-breaks-11", "conformance/cases/upstream.json#horizontal-rule-1"]
 core = true
 
 [[ability]]
 id = "converter.div-and-default"
 upstream = "DivConverter and DefaultConverter preserve unknown HTML5 tags or strip them with strip_tags"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#divs-1", "conformance/cases/upstream.json#divs-2", "conformance/cases/upstream.json#html5-tags-are-preserved-1"]
 core = true
 
 [[ability]]
 id = "converter.comments"
 upstream = "CommentConverter strips or preserves HTML comments (including trimmed selected comments and premature-close rejection)"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#preserve-comments-1", "conformance/cases/upstream.json#comments-which-browsers-would-end-early-are-not-preserved-1", "conformance/cases/upstream.json#preserve-comment-order-1", "conformance/cases/edge.json#processing-instructions"]
 
 [[ability]]
 id = "converter.tables"
 upstream = "Optional TableConverter converts tables (td/th alignment, caption '0', top/bottom/null, cell flattening, pipe escaping, pre-convert text stripping)"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#zero-table-caption-at-top-1", "conformance/cases/upstream.json#zero-table-caption-at-bottom-1", "conformance/cases/edge.json#caption-disabled", "conformance/cases/edge.json#nbsp-and-pipes", "conformance/cases/edge.json#table-foster-text", "conformance/cases/edge.json#table-orphan"]
 core = true
 
 [[ability]]
 id = "config.remove-nodes"
 upstream = "remove_nodes strips specified tag subtrees without corrupting surrounding blocks or merged emphasis"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#remove-nodes-1", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis"]
 core = true
 
 [[ability]]
 id = "config.options-and-coerce"
 upstream = "Configuration defaults, merge, replace, setOption, getOption, custom keys, chainable HtmlConverter::setOptions, and Coerce::toString"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/api.json#recursive-options", "conformance/cases/api.json#stringable", "conformance/cases/api.json#float", "conformance/cases/api.json#object", "crates/core/tests/contracts.rs::configuration_has_all_defaults"]
 core = true
 
 [[ability]]
 id = "environment.registry"
 upstream = "Environment::createDefaultEnvironment, getConfig, addConverter (last registration wins), getConverterByTag, and configuration-aware converters"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/api.json#registry", "conformance/cases/edge.json#bookstack-composed"]
 core = true
 
 [[ability]]
 id = "element.api"
 upstream = "ElementInterface navigation (parent, children, next, previous, isBlock, isWhitespace, isDescendantOf, equals, siblingPosition, getValue, C14N getChildrenAsString)"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/api.json#canonical-navigation", "crates/core/src/dom.rs::sibling_position_changes_after_replacement_and_detachment"]
 core = true
 
 [[ability]]
 id = "environment.custom-and-pre-converters"
 upstream = "Custom Converter and PreConverter hooks with inherited ConverterKind classification and fallible error propagation"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/edge.json#bookstack-composed", "conformance/cases/edge.json#converter-failure", "crates/core/tests/contracts.rs::custom_preconverter_changes_the_snapshot"]
 core = true
 
 [[ability]]
 id = "security.raw-html-and-preceding"
 upstream = "RawHtml attribute encoding, raw-code override inside HTML/malformed tables, PrecedingMarkdown backslash/100-sibling cutoff"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/upstream.json#attributes-of-raw-html-stay-encoded-1", "conformance/cases/upstream.json#code-delimiters-cannot-be-escaped-3", "conformance/cases/upstream.json#custom-code-converter-is-overridden-inside-of-raw-html-2", "conformance/cases/edge.json#preceding-siblings-100", "conformance/cases/edge.json#preceding-siblings-101", "crates/core/tests/contracts.rs::malformed_table_source_disables_code_markdown"]
 core = true
 
 [[ability]]
 id = "security.pathological"
 upstream = "Upstream 9-case pathological input suite completes linearly without stack overflow or quadratic blowup"
-status = "planned"
+status = "covered"
+tests = ["conformance/cases/pathological.json#backslashes-before-code", "conformance/cases/pathological.json#large-previous-sibling", "conformance/cases/pathological.json#misplaced-cells", "conformance/cases/pathological.json#comments-before-root", "conformance/cases/pathological.json#processing-instructions", "conformance/cases/pathological.json#emphasis-removed", "conformance/cases/pathological.json#code-in-removed-emphasis", "conformance/cases/pathological.json#long-comment", "conformance/cases/pathological.json#pipe-after-backslashes", "conformance/cases/pathological.json#ordered-list-siblings", "crates/core/tests/contracts.rs::limits_and_reuse"]
 core = true
 
 [[ability]]
 id = "cli.binary"
 upstream = "Standalone bin/html-to-markdown CLI (stdin, file argument, help, unknown option errors)"
-status = "planned"
+status = "diverged"
+reason = "The Rust port supplies a library and Laravel provider, not a standalone CLI."
+
+[[ability]]
+id = "list.alternate-between-calls"
+upstream = "ListItemConverter keeps its alternate-marker state across conversions"
+status = "diverged"
+reason = "The Rust converter resets alternating markers at the start of each call so shared instances are deterministic."
+tests = ["conformance/cases/edge.json#repeated-list", "crates/core/tests/contracts.rs::shared_converter_is_send_sync_and_resets_after_calls"]
+
+[[ability]]
+id = "parser.libxml-repair"
+upstream = "DOMDocument repairs malformed formatting and uses libxml error settings"
+status = "diverged"
+reason = "HTML5 reconstructs misnested active formatting, so emphasis can extend beyond the mismatched end tag. The Rust parser does not emit libxml warnings or modify its global state."
+tests = ["conformance/cases/upstream.json#malformed-html-2", "conformance/cases/edge.json#comment-only", "conformance/cases/edge.json#processing-instructions"]

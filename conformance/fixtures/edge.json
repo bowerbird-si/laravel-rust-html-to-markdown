@@ -1,0 +1,91 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "league/html-to-markdown": "5.2.4"
+        },
+        "libxml": "2.9.14"
+    },
+    "group": "edge",
+    "cases": [
+        {
+            "id": "sanitize-edges",
+            "out": " \rhi "
+        },
+        {
+            "id": "sanitize-decodes-once",
+            "out": "&lt; ` &apos; &#0;   &CounterClockwiseContourIntegral;"
+        },
+        {
+            "id": "sanitize-order",
+            "out": " Oak "
+        },
+        {
+            "id": "repeated-list",
+            "out": [
+                "- A\n- B",
+                "* A\n* B"
+            ]
+        },
+        {
+            "id": "converter-failure",
+            "out": [
+                {
+                    "error": "Failed"
+                },
+                "Use `foo()`"
+            ]
+        },
+        {
+            "id": "comment-only",
+            "out": {
+                "error": "Invalid HTML was provided"
+            }
+        },
+        {
+            "id": "processing-instructions",
+            "out": "<?build abc??>\nx<?inside y??>\nz"
+        },
+        {
+            "id": "table-foster-text",
+            "out": "| a |\n|---|\n\n`b()`"
+        },
+        {
+            "id": "table-orphan",
+            "out": "| A \n\n<code>x&#40;&#41;</code>"
+        },
+        {
+            "id": "caption-disabled",
+            "out": "| Oak |\n|---|"
+        },
+        {
+            "id": "nbsp-and-pipes",
+            "out": " Oak\n\n| a\\\\\\\\&#124;b | c\\\\&#124;d |\n|--:|:-:|"
+        },
+        {
+            "id": "sample-pre-newlines",
+            "out": "```\n\nOak\n```\n\n**<pre>&#10;&#10;Ash</pre>**"
+        },
+        {
+            "id": "attributed-body",
+            "out": "<body class=\"outer\"> Oak"
+        },
+        {
+            "id": "bookstack-composed",
+            "out": "# Title\n\n- [x] Done\n- [ ] Open\n\n<div drawio-diagram=\"oak\"><img src=\"/fig?a=x&amp;b=y\" alt=\"A &amp; B\"/></div>\n\n<p class=\"callout warn\">Read **this**</p>\n\n<details><summary>More *here*</summary>\n\nMore\n\n</details><iframe src=\"/embed\"></iframe>\n\n```rust\nx\ny\n```\n\n[https://example.test](https://example.test)"
+        },
+        {
+            "id": "preceding-siblings-100",
+            "out": "A\n\nB"
+        },
+        {
+            "id": "preceding-siblings-101",
+            "out": "A\n\n\n\nB"
+        },
+        {
+            "id": "bookstack-delegation",
+            "out": "<div><code>x&#40;&#41;</code></div>Normal ![Oak](/oak)\n\n```\ntext\n```"
+        }
+    ]
+}

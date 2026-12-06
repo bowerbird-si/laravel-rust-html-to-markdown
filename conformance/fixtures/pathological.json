@@ -1,0 +1,53 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "league/html-to-markdown": "5.2.4"
+        },
+        "libxml": "2.9.14"
+    },
+    "group": "pathological",
+    "cases": [
+        {
+            "id": "backslashes-before-code",
+            "out": "f5425089ebcad943893a80e88e84707819959a974a4262d9e68e15d9d64998eb"
+        },
+        {
+            "id": "large-previous-sibling",
+            "out": "3ca59519e226f2407f6a1d67cc8f5ebbd1b7c6854da1a8c417eaca3773576c67"
+        },
+        {
+            "id": "misplaced-cells",
+            "out": "82ae07eef66e02c4f884956dc9657d685489c64c2455e5dda54c292e9405ab70"
+        },
+        {
+            "id": "comments-before-root",
+            "out": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+        },
+        {
+            "id": "processing-instructions",
+            "out": "b1687100386f7f5fce4f9707e7c337436a80d218bf2c79d271bbab5c765b54d6"
+        },
+        {
+            "id": "emphasis-removed",
+            "out": "f2481d9e6d4a98636a3d4584489abad0a098b196bf2d6a8b8b2d1e724234a092"
+        },
+        {
+            "id": "code-in-removed-emphasis",
+            "out": "f2481d9e6d4a98636a3d4584489abad0a098b196bf2d6a8b8b2d1e724234a092"
+        },
+        {
+            "id": "long-comment",
+            "out": "25dca036536338bfceced045e321f6188001f78a22f44323a889418ef29d9456"
+        },
+        {
+            "id": "pipe-after-backslashes",
+            "out": "57049e418ccf684c4ada28a6217f0e202b9b8bc7aab3db4a41b1aefe73bd37c1"
+        },
+        {
+            "id": "ordered-list-siblings",
+            "out": "915dc1c6b210e34f8ebe16b7470cb011fd5b933bc11cbc43637b1ea28fafb007"
+        }
+    ]
+}

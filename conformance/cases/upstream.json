@@ -1,0 +1,3093 @@
+{
+    "cases": [
+        {
+            "id": "empty-input-1",
+            "html": "",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "empty-input-2",
+            "html": "     ",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-1",
+            "html": "test",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-2",
+            "html": "<p>test</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-3",
+            "html": "<p>*test*</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-4",
+            "html": "<p>_test_</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-5",
+            "html": "<p>\\*test\\*</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-6",
+            "html": "<p>test[test]</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-7",
+            "html": "<div>_test_</div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-8",
+            "html": "<div>*test*</div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "plain-text-9",
+            "html": "<p>\\ ` * _ { } [ ] ( ) &gt; > # + - . !</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-1",
+            "html": "test\nanother line",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-2",
+            "html": "<p>test\nanother line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-3",
+            "html": "<p>test<br>\nanother line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-4",
+            "html": "<p>test<br>\n another line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-5",
+            "html": "<p>test<br>\n<em>another</em> line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-6",
+            "html": "<p>test<br>another line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-7",
+            "html": "<p>test<br/>another line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-8",
+            "html": "<p>test<br />another line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-9",
+            "html": "<p>test<br  />another line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-10",
+            "html": "<p>test<br>another line</p>",
+            "options": {
+                "hard_break": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-11",
+            "html": "<p>test<br/>another line</p>",
+            "options": {
+                "hard_break": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-12",
+            "html": "<p>test<br />another line</p>",
+            "options": {
+                "hard_break": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-13",
+            "html": "<p>test<br  />another line</p>",
+            "options": {
+                "hard_break": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-14",
+            "html": "<p>foo</p><table><tr><td>bar</td></tr></table><p>baz</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-1",
+            "html": "<h1>Test</h1>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-2",
+            "html": "<h2>Test</h2>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-3",
+            "html": "<blockquote><h1>Test</h1></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-4",
+            "html": "<blockquote><h2>Test</h2></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-5",
+            "html": "<h3>Test</h3>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-6",
+            "html": "<h4>Test</h4>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-7",
+            "html": "<h5>Test</h5>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-8",
+            "html": "<h6>Test</h6>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-9",
+            "html": "<h1></h1>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-10",
+            "html": "<h2></h2>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-11",
+            "html": "<h3></h3>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-12",
+            "html": "<h1># Test</h1>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-13",
+            "html": "<h1># Test #</h1>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "headers-14",
+            "html": "<h3>Mismatched Tags</h4>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-1",
+            "html": "<em>Test</em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-2",
+            "html": "<i>Test</i>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-3",
+            "html": "<strong>Test</strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-4",
+            "html": "<b>Test</b>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-5",
+            "html": "<em>Test</em>",
+            "options": {
+                "italic_style": "*"
+            },
+            "extensions": []
+        },
+        {
+            "id": "spans-6",
+            "html": "<em>Italic</em> and a <strong>bold</strong>",
+            "options": {
+                "italic_style": "*",
+                "bold_style": "__"
+            },
+            "extensions": []
+        },
+        {
+            "id": "spans-7",
+            "html": "<i>Test</i>",
+            "options": {
+                "italic_style": "_"
+            },
+            "extensions": []
+        },
+        {
+            "id": "spans-8",
+            "html": "<strong>Test</strong>",
+            "options": {
+                "bold_style": "__"
+            },
+            "extensions": []
+        },
+        {
+            "id": "spans-9",
+            "html": "<b>Test</b>",
+            "options": {
+                "bold_style": "__"
+            },
+            "extensions": []
+        },
+        {
+            "id": "spans-10",
+            "html": "<span>Test</span>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-11",
+            "html": "<b>Bold</b> <i>Italic</i>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-12",
+            "html": "<b>Bold</b><i>Italic</i>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-13",
+            "html": "<em>This is <strong>a test</strong></em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-14",
+            "html": "<em>This is </em><strong>a </strong>test",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-15",
+            "html": "Emphasis with no<em> </em>text<strong> preserves</strong> spaces.",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-16",
+            "html": "Emphasis discards<em> \n</em>line breaks",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "spans-17",
+            "html": "Emphasis preserves<em><br/></em>HTML breaks",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-1",
+            "html": "<em>Foo</em><em>Bar</em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-2",
+            "html": "<i>Foo</i><i>Bar</i>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-3",
+            "html": "<em>Foo</em><i>Bar</i><em>Foo</em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-4",
+            "html": "<strong>Foo</strong><strong>Bar</strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-5",
+            "html": "<b>Foo</b><b>Bar</b>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-6",
+            "html": "<strong>Foo</strong><b>Bar</b><strong>Foo</strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-7",
+            "html": "<em>Foo</em> <em>Bar</em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-8",
+            "html": "<strong>Foo</strong> <strong>Bar</strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-9",
+            "html": "<strong>Foo</strong><b>Bar</b><em>Foo</em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-10",
+            "html": "<strong> </strong><strong>hello</strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-11",
+            "html": "<strong>hello</strong><strong> </strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-12",
+            "html": "<strong>a</strong><strong></strong><strong>b</strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-13",
+            "html": "<b></b><b>a</b><b>b</b>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-14",
+            "html": "<strong>a</strong><strong><img src=\"b.png\"></strong><strong>c</strong>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-15",
+            "html": "<em>Foo</em><em><br></em><em>Bar</em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-16",
+            "html": "<b>a</b><b><i>b</i></b><b>c</b>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-17",
+            "html": "<b><i>a</i></b><b><i>b</i></b>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-18",
+            "html": "<em> </em><i>a</i> <b></b><b>b</b>",
+            "options": {
+                "italic_style": "_",
+                "bold_style": "__"
+            },
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-19",
+            "html": "<ul><li><b>a</b><b></b><b>b</b></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-20",
+            "html": "<strong>a</strong><b>b</b><strong>c</strong>",
+            "options": {
+                "remove_nodes": "b"
+            },
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-21",
+            "html": "<b>a</b><strong>b</strong><strong>c</strong>",
+            "options": {
+                "remove_nodes": "b"
+            },
+            "extensions": []
+        },
+        {
+            "id": "consecutive-spans-22",
+            "html": "<p><code><b>a</b><b>b</b></code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nesting-1",
+            "html": "<span><span>Test</span></span>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "script-1",
+            "html": "<script>alert('test');</script>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "image-1",
+            "html": "<img src=\"/path/img.jpg\" alt=\"alt text\" title=\"Title\" />",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-1",
+            "html": "<a href=\"http://modernnerd.net\">http://modernnerd.net</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-2",
+            "html": "<a href=\"http://modernnerd.net\" title=\"Title\">Modern Nerd</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-3",
+            "html": "<a href=\"http://modernnerd.net\" title=\"Title\">Modern Nerd</a> <a href=\"http://modernnerd.net\" title=\"Title\">Modern Nerd</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-4",
+            "html": "<a href=\"http://modernnerd.net\"><h3>Modern Nerd</h3></a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-5",
+            "html": "The <a href=\"http://modernnerd.net\">Modern Nerd </a>(MN)",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-6",
+            "html": "<a href=\"http://modernnerd.net/\" title=\"Title\"><img src=\"/path/img.jpg\" alt=\"alt text\" title=\"Title\"/></a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-7",
+            "html": "<a href=\"http://modernnerd.net/\" title=\"Title\"><img src=\"/path/img.jpg\" alt=\"alt text\" title=\"Title\"/> Test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-8",
+            "html": "<a>Test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-9",
+            "html": "<a href=\"\">Test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-10",
+            "html": "<a href=\"#nerd\" title=\"Title\">Test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-11",
+            "html": "<a href=\"#nerd\">Test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-12",
+            "html": "<a>Test</a>",
+            "options": {
+                "strip_placeholder_links": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-13",
+            "html": "<a href=\"\">Test</a>",
+            "options": {
+                "strip_placeholder_links": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-14",
+            "html": "<a href=\"#nerd\" title=\"Title\">Test</a>",
+            "options": {
+                "strip_placeholder_links": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-15",
+            "html": "<a href=\"#nerd\">Test</a>",
+            "options": {
+                "strip_placeholder_links": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-16",
+            "html": "<a href=\"test\">test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-17",
+            "html": "<a href=\"google.com\">google.com</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-18",
+            "html": "<a href=\"https://www.google.com\">https://www.google.com</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-19",
+            "html": "<a href=\"ftp://files.example.com\">ftp://files.example.com</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-20",
+            "html": "<a href=\"https://example.com/?a=1&amp;b=2\">https://example.com/?a=1&amp;b=2</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-21",
+            "html": "<a href=\"https://example.com/?a=1&b=foo%2Fbar\">https://example.com/?a=1&amp;b=foo/bar</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-22",
+            "html": "<a href=\"https://example.com/caf%C3%A9\">https://example.com/café</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-23",
+            "html": "<a href=\"https://example.com/a b\">https://example.com/a b</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-24",
+            "html": "<a href=\"https://example.com/a%2fb\">https://example.com/a%2Fb</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-25",
+            "html": "<a href=\"https://example.com/?q=a+b\">https://example.com/?q=a b</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-26",
+            "html": "<a href=\"https://example.com/&lt;b&gt;\">https://example.com/&lt;b&gt;</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-27",
+            "html": "<a href=\"https://example.com/a_b*c\">https://example.com/a_b*c</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-28",
+            "html": "<a href=\"https://example.com/a%5Fb\">https://example.com/a_b</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-29",
+            "html": "<a href=\"https://example.com/a%5C_b\">https://example.com/a_b</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-30",
+            "html": "<a href=\"https://example.com/%26lt;b%26gt;\">https://example.com/&lt;b&gt;</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-31",
+            "html": "<a href=\"https://example.com/%2Afoo%2A\">https://example.com/<em>foo</em></a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-32",
+            "html": "<a href=\"https://example.com/a%20%20%0Ab\">https://example.com/a<br>b</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-33",
+            "html": "<a href=\"https://example.com/a%0Ab\">https://example.com/a<br>b</a>",
+            "options": {
+                "hard_break": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-34",
+            "html": "<a href=\"https://example.com/%60\">https://example.com/`</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-35",
+            "html": "<a href=\"https://example.com/%26%2396;\">https://example.com/`</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-36",
+            "html": "<a href=\"https://example.com/&amp;%2396;\">https://example.com/&amp;#96;</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-37",
+            "html": "<a href=\"mailto:test@example.com\">test@example.com</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-38",
+            "html": "<a href=\"mailto:test+foo@example.bar-baz.com\">test+foo@example.bar-baz.com</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "anchor-39",
+            "html": "<a href=\"https://www.google.com\">https://www.google.com</a>",
+            "options": {
+                "use_autolinks": false
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-40",
+            "html": "<a href=\"https://www.google.com\">Google</a>",
+            "options": {
+                "use_autolinks": false
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-41",
+            "html": "<a href=\"google.com\">google.com</a>",
+            "options": {
+                "use_autolinks": false
+            },
+            "extensions": []
+        },
+        {
+            "id": "anchor-42",
+            "html": "<a href=\"mailto:test@example.com\">test@example.com</a>",
+            "options": {
+                "use_autolinks": false
+            },
+            "extensions": []
+        },
+        {
+            "id": "zero-link-destination-1",
+            "html": "<a href=\"0\">Test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "zero-link-destination-2",
+            "html": "<a href=\"0\" title=\"Title\">Test</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "zero-link-destination-3",
+            "html": "<a href=\"0\">Test</a>",
+            "options": {
+                "strip_placeholder_links": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "zero-link-destination-4",
+            "html": "<a href=\"0\" title=\"Title\">Test</a>",
+            "options": {
+                "strip_placeholder_links": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "horizontal-rule-1",
+            "html": "<hr>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "horizontal-rule-2",
+            "html": "<hr/>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "horizontal-rule-3",
+            "html": "<hr />",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "horizontal-rule-4",
+            "html": "<hr  />",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "horizontal-rule-5",
+            "html": "<p>Test</p><hr>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-1",
+            "html": "<ul><li>Item A</li><li>Item B</li><li>Item C</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-2",
+            "html": "<ul><li>   Item A</li><li>   Item B</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-3",
+            "html": "<ul><li>  <h3> Item A</h3><p>Description</p></li><li>   Item B</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-4",
+            "html": "<ul><li>First</li><li>Second</li></ul>",
+            "options": {
+                "list_item_style": "*"
+            },
+            "extensions": []
+        },
+        {
+            "id": "lists-5",
+            "html": "<ol><li>Item A</li><li>Item B</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-6",
+            "html": "<ol>\n    <li>Item A</li>\n    <li>Item B</li>\n</ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-7",
+            "html": "<ol><li>   Item A</li><li>   Item B</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-8",
+            "html": "<ol><li>  <h3> Item A</h3><p>Description</p></li><li>   Item B</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-9",
+            "html": "<ol start=\"120\"><li>Item A</li><li>Item B</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-10",
+            "html": "<ol start=\"0\"><li>Item A</li><li>Item B</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "lists-11",
+            "html": "<ul><li>first item of first list</li><li>second item of first list</li></ul><ul><li>first item of second list</li></ul>",
+            "options": {
+                "list_item_style_alternate": "*"
+            },
+            "extensions": []
+        },
+        {
+            "id": "nested-lists-1",
+            "html": "<ul><li>Item A</li><li>Item B<ul><li>Nested A</li><li>Nested B</li></ul></li><li>Item C</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-lists-2",
+            "html": "<ul><li>   Item A<ol><li>Nested A</li></ol></li><li>   Item B</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-lists-3",
+            "html": "<ol><li>Item A<ul><li>Nested A</li></ul></li><li>Item B</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "complex-nested-lists-1",
+            "html": "<ul>\n<li>Item A</li>\n<li>Item B\n<ul>\n<li>Nested A</li>\n<li>Nested B\n<ul>\n<li>Subnested A</li>\n<li>Subnested B</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Item C</li>\n</ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "complex-nested-lists-2",
+            "html": "<ul>\n<li>Item A</li>\n<li><h2>Item B</h2>\n<p>Paragraph Item B</p>\n<ul>\n<li>Nested A</li>\n<li>Nested B\n<ul>\n<li>Subnested A</li>\n<li>Subnested B</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Item C</li>\n</ul>",
+            "options": {
+                "list_item_style": "*",
+                "header_style": "atx"
+            },
+            "extensions": []
+        },
+        {
+            "id": "complex-nested-lists-3",
+            "html": "<ul>\n<li>Item A</li>\n<li><h2>Item B</h2>\n<p>Paragraph Item B</p>\n<ul>\n<li>Nested A</li>\n<li><h2>Nested B</h2>\n<p>Paragraph Nested B</p>\n<ul>\n<li>Subnested A</li>\n<li>Subnested B\n<ul>\n<li>Subsubnested A</li>\n<li><h2>Subsubnested B</h2>\n<p>Paragraph Subsubnested B</p>\n<ul>\n<li>Subsubsubnested A</li>\n<li>Subsubsubnested B</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Item C</li>\n</ul>",
+            "options": {
+                "list_item_style": "*",
+                "header_style": "atx"
+            },
+            "extensions": []
+        },
+        {
+            "id": "complex-nested-lists-4",
+            "html": "<ul>\n<li>Item A</li>\n<li>Item B\n<ul>\n<li>Nested A</li>\n<li>Nested B\n<ul>\n<li>Subnested A</li>\n<li>Subnested B\n<ul>\n<li>Subsubnested A</li>\n<li>Subsubnested B                                            \n<ul>\n<li>Subsubsubnested A</li>\n<li>Subsubsubnested B</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Item C</li>\n</ul>",
+            "options": {
+                "list_item_style": "*",
+                "header_style": "atx"
+            },
+            "extensions": []
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-1",
+            "html": "<ol><!-- c --><li>A</li><span></span><li>B</li>text<li>C</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-2",
+            "html": "<ol><li>A</li><em>x</em><li>B</li><em>y</em><li>C</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-3",
+            "html": "<ol><li>A</li><em>x</em><li>B</li><em>y</em><li>C</li></ol>",
+            "options": {
+                "remove_nodes": "em"
+            },
+            "extensions": []
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-4",
+            "html": "<ol>\n<li>A</li>\n\n<li>B<ol><li>N1</li> <li>N2</li></ol></li>\n<li>C</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "list-items-are-numbered-by-what-was-output-before-them-5",
+            "html": "<ul><li>A<ul><li>N1</li><li>N2</li></ul></li><li>B</li></ul><ul><li>C</li><li>D</li></ul>",
+            "options": {
+                "list_item_style_alternate": "*"
+            },
+            "extensions": []
+        },
+        {
+            "id": "list-like-things-which-arent-lists-1",
+            "html": "<p>120.<p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "list-like-things-which-arent-lists-2",
+            "html": "<p>120. <p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "list-like-things-which-arent-lists-3",
+            "html": "<p>120.00<p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "list-like-things-which-arent-lists-4",
+            "html": "<p>120.00 USD<p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "zero-table-caption-at-top-1",
+            "html": "<table><caption>0</caption><tr><th>A</th></tr></table><table><tr><th>B</th></tr></table>",
+            "options": {
+                "table_caption_side": "top"
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "zero-table-caption-at-bottom-1",
+            "html": "<table><caption>0</caption><tr><th>A</th></tr></table><table><tr><th>B</th></tr></table>",
+            "options": {
+                "table_caption_side": "bottom"
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-1",
+            "html": "<table><tr><th>A</th></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-2",
+            "html": "<table><tr><td>A</td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-3",
+            "html": "<table><tr><th>A</th><th>B</th></tr><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-4",
+            "html": "<table><tr><th>A</th><th>B</th></tr><tr><td>a</td><td><code>foo</code></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-5",
+            "html": "<table><tr><th>A</th><th>B</th></tr><tr><td>a</td><td><em>foo</em>bar</td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-6",
+            "html": "<table><tr><th>A</th><th>B</th></tr><tr><td>a</td><td><p>foo</p>bar</td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-7",
+            "html": "<table><tr><td><a href=\"http://example.com\">link</a></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-8",
+            "html": "<table><tr><th>A</th></tr><tr><td>a | b</td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-9",
+            "html": "<table><tr><th>A</th></tr><tr><td>a | b</td></tr></table>",
+            "options": {
+                "table_pipe_escape": "]["
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-10",
+            "html": "<table><tr><th>A</th></tr><tr><td><a href=\"https://example.com/a|b\">https://example.com/a|b</a></td></tr></table>",
+            "options": {
+                "table_pipe_escape": "&#124;"
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-11",
+            "html": "<table><caption>Cap</caption><tr><th>A</th></tr></table>",
+            "options": {
+                "table_caption_side": "top"
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-12",
+            "html": "<table><caption>Cap</caption><tr><th>A</th></tr></table>",
+            "options": {
+                "table_caption_side": "bottom"
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-13",
+            "html": "<table><caption>Cap</caption><tr><th>A</th></tr></table>",
+            "options": {
+                "table_caption_side": null
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-14",
+            "html": "<table><tr><th align=\"left\">A</th></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-15",
+            "html": "<table><tr><th align=\"right\">A</th></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-16",
+            "html": "<table><tr><th align=\"center\">A</th></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-17",
+            "html": "<table><tr><th align=\"wrong\">A</th></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "tables-18",
+            "html": "<table>\n    <colgroup>\n        <col>\n        <col span=\"2\" class=\"batman\">\n        <col span=\"2\" class=\"flash\">\n    </colgroup>\n    <thead>\n        <tr>\n            <td> </td>\n            <th scope=\"col\">Batman</th>\n            <th scope=\"col\">Robin</th>\n            <th scope=\"col\">The Flash</th>\n            <th scope=\"col\">Kid Flash</th>\n        </tr>\n    </thead>\n    <tr>\n        <th scope=\"row\">Skill</th>\n        <td>Smarts</td>\n        <td>Dex, acrobat</td>\n        <td>Super speed</td>\n        <td>Super speed</td>\n    </tr>\n</table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-samples-1",
+            "html": "<code>&lt;p&gt;Some sample HTML&lt;/p&gt;</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-2",
+            "html": "<code>\n&lt;p&gt;Some sample HTML&lt;/p&gt;\n&lt;p&gt;And another line&lt;/p&gt;\n</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-3",
+            "html": "<code>`</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-4",
+            "html": "<code>test</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-5",
+            "html": "<code>test `` test</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-6",
+            "html": "<code>test` `test</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-7",
+            "html": "<p><code>\n&lt;p&gt;Some sample HTML&lt;/p&gt;\n&lt;p&gt;And another line&lt;/p&gt;\n</code></p><p>Paragraph after code.</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-8",
+            "html": "<p><code>\n#sidebar h1 {\n    font-size: 1.5em;\n    font-weight: bold;\n}\n</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-9",
+            "html": "<p><code>#sidebar h1 {\n    font-size: 1.5em;\n    font-weight: bold;\n}\n</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-10",
+            "html": "<pre><code>&lt;p&gt;Some sample HTML&lt;/p&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-11",
+            "html": "<pre><code class=\"language-php\">&lt;?php //Some php code ?&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-12",
+            "html": "<pre><code class=\"language-php\">&lt;?php //Some multiline php code\n$myVar = 2; ?&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-13",
+            "html": "<pre><code>&lt;p&gt;Multiline HTML&lt;/p&gt;\n&lt;p&gt;Here's the second line&lt;/p&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-14",
+            "html": "<pre><code>&lt;p&gt;Multiline HTML&lt;/p&gt;\n&lt;p&gt;Here's the second line&lt;/p&gt;</code></pre>\n<p>line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-15",
+            "html": "<pre><code>a\nb\n</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-16",
+            "html": "<pre><code class=\"language-php\">a\r\n</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-17",
+            "html": "<pre><code>a\n\n</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-18",
+            "html": "<pre><code></code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-19",
+            "html": "<ul><li><pre><code>a\n</code></pre></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-samples-20",
+            "html": "<blockquote><pre><code>a\n</code></pre></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-1",
+            "html": "<pre>test\ntest\r\ntest</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-2",
+            "html": "<pre>test\ntest\r\ntest\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-3",
+            "html": "<pre>test\n\ttab\r\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-4",
+            "html": "<pre>  one line with spaces  </pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-5",
+            "html": "<pre></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-6",
+            "html": "<pre></pre><pre></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-7",
+            "html": "<pre>\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-8",
+            "html": "<pre>foo\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-9",
+            "html": "<pre>\nfoo</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-10",
+            "html": "<pre>\nfoo\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-11",
+            "html": "<pre>\r\nfoo</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-12",
+            "html": "<pre>\n\nfoo</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-13",
+            "html": "<pre>\n\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-14",
+            "html": "<pre>\n\n\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-15",
+            "html": "<pre>\n</pre><pre>\n</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-16",
+            "html": "<pre>one\ntwo\r\nthree</pre>\n<p>line</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-17",
+            "html": "<pre class='some-class'>test with attributes</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-1",
+            "html": "<pre>a &lt;/pre&gt; b</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-2",
+            "html": "<pre>x &lt;pre foo y</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-3",
+            "html": "<pre><code>a &lt;/code&gt; b</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-4",
+            "html": "<pre><code>a &lt;/pre&gt; b</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-5",
+            "html": "<p><code>a &lt;code x&gt; b</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-6",
+            "html": "<div><code>a &lt;/code&gt; b</code></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-7",
+            "html": "<pre class=\"a>b\">x</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-its-own-tags-8",
+            "html": "<p><code class=\"a>b\">x</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-1",
+            "html": "<pre><code>&lt;/body&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-2",
+            "html": "<pre><code>&lt;/html&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-3",
+            "html": "<pre><code>&lt;/head&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-4",
+            "html": "<pre><code>&lt;html&gt;&lt;body&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-5",
+            "html": "<p>a <code>&lt;/body&gt;&lt;/html&gt;</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-6",
+            "html": "<pre><code>&lt;!DOCTYPE html&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-7",
+            "html": "<!DOCTYPE html><pre><code>&lt;!DOCTYPE html&gt;&lt;/html&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-8",
+            "html": "<p>Use <code>&lt;!DOCTYPE html</code> first.</p><p>a &gt; b</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-containing-text-which-looks-like-document-tags-9",
+            "html": "<p>x</p><!-- </body> -->",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "nested-code-1",
+            "html": "<pre><pre>a</pre></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-2",
+            "html": "<pre><pre></pre></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-3",
+            "html": "<pre>a<pre class=\"x\">b</pre>c</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-4",
+            "html": "<pre><code><pre>a</pre></code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-5",
+            "html": "<pre><code>a<code>b</code></code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-6",
+            "html": "<code><code>a</code></code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-7",
+            "html": "<p><code>a<li><code>b</code></li></code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-8",
+            "html": "<div><code>a<code>b</code></code></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "nested-code-9",
+            "html": "<div><code>a<code>&lt;b&gt;</code></code></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-1",
+            "html": "<code>a` &lt;script&gt;alert(1)&lt;/script&gt; `b</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-2",
+            "html": "<code>a` &lt;script&gt;alert(1)&lt;/script&gt; ``b</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-3",
+            "html": "<code>`a</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-4",
+            "html": "<code>a`</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-5",
+            "html": "<code>``</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-6",
+            "html": "<code> a </code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-7",
+            "html": "<code>  </code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-8",
+            "html": "<code>a<code>b</code></code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-containing-backticks-9",
+            "html": "<p>x <code>a` `\n```\n**b**</code> y</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-containing-fences-1",
+            "html": "<pre>a\n```\n&lt;script&gt;alert(1)&lt;/script&gt;</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-containing-fences-2",
+            "html": "<pre>a\n   `````\n&lt;script&gt;alert(1)&lt;/script&gt;</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-containing-fences-3",
+            "html": "<pre><code>a\n```\n&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-containing-fences-4",
+            "html": "<pre><code class=\"language-php\">a\n```\n&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-1",
+            "html": "<pre>`a` &lt;script&gt;alert(1)&lt;/script&gt; `b`</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-2",
+            "html": "<pre>`a`\n\n&lt;script&gt;alert(1)&lt;/script&gt;\n\n`b`</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-3",
+            "html": "<pre>```\na\n```\n&lt;script&gt;alert(1)&lt;/script&gt;\n```\nb\n```</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-4",
+            "html": "<pre><code>a</code>&lt;script&gt;alert(1)&lt;/script&gt;<code>b</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-5",
+            "html": "<pre><code>a = 1</code>\n<code>b = 2</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-6",
+            "html": "<pre><span>1</span><code class=\"language-php\">a</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-containing-backticks-is-always-fenced-7",
+            "html": "<pre>     <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-1",
+            "html": "<span>x</span><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-2",
+            "html": "<span>x</span><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-3",
+            "html": "<span>x</span><pre><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-4",
+            "html": "<ul><li>x<pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-5",
+            "html": "<div><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-6",
+            "html": "<p>x</p><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-always-starts-on-its-own-line-7",
+            "html": "<html><head><title>T</title></head><body><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></body></html>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-1",
+            "html": "<img src=\"a.png\" />\n<h3>A new header</h3>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-2",
+            "html": "<img src=\"a.png\" /><p>Paragraph</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-3",
+            "html": "<a href=\"b.html\"><img src=\"a.png\" /></a><h3>A new header</h3>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-4",
+            "html": "<blockquote><img src=\"a.png\" /><p>Paragraph</p></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-5",
+            "html": "<img src=\"a.png\"><hr>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-6",
+            "html": "<b>bold</b><p>P</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-7",
+            "html": "<span>x</span><h1>H</h1>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-8",
+            "html": "<img src=\"a.png\"><!-- c --><p>P</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-9",
+            "html": "<img src=\"a.png\"><p></p><p>P</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-10",
+            "html": "<ul><li>a<p>b</p></li><li>c</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-11",
+            "html": "<ol><li>item<h3>H</h3></li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-12",
+            "html": "<ol><li>a<hr></li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-13",
+            "html": "<ul><li>a<ul><li>b</li></ul></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-14",
+            "html": "<img src=\"a.png\"><pre>code</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-15",
+            "html": "<img src=\"a.png\"><blockquote>q</blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-16",
+            "html": "<img src=\"a.png\"><br><h1>H</h1>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-17",
+            "html": "<div>a<p>b</p></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-after-inline-content-start-on-their-own-line-18",
+            "html": "<a href=\"u\">a<p>b</p></a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-1",
+            "html": "<p>` <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-2",
+            "html": "<div>\\` and <code>a</code></div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-3",
+            "html": "<code>a</code><code>b</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-4",
+            "html": "<code>a</code><span><code>b</code></span>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-5",
+            "html": "<p>x<code></code> y <code>a</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-6",
+            "html": "<p><img src=\"x`\" alt=\"`\" title=\"`\"> and <code>a</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "backticks-outside-of-code-cannot-delimit-it-7",
+            "html": "<p><a href=\"x`\" title=\"`\">`</a> and <code>a</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-1",
+            "html": "<div><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-2",
+            "html": "<div><p>Use <code>foo()</code> here</p></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-3",
+            "html": "<table><tr><td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td></tr></table>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-4",
+            "html": "<address>x</address><code>&lt;script&gt;alert(1)&lt;/script&gt;</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-5",
+            "html": "<a id=\"x\"><br><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></a>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-6",
+            "html": "<!-- ` --><p><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-7",
+            "html": "<body class=\"home\"><p>Use <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p></body>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-8",
+            "html": "<html lang=\"en\"><body><p>Use <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p></body></html>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-9",
+            "html": "<p>a</p><p><param name=\"x\"><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-10",
+            "html": "<p>a</p><section><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></section>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-11",
+            "html": "<p>a</p><style>b{}\n\nc{}</style><code>&lt;script&gt;alert(1)&lt;/script&gt;</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-12",
+            "html": "<!-- a\n\nb --><p><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-13",
+            "html": "<div><p>a</p><p>Use <code>foo()</code></p></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-14",
+            "html": "<div><p>a</p><div>Use <code>foo()</code></div></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-15",
+            "html": "<div><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-16",
+            "html": "<p><span>x</span> y <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-inside-of-raw-html-stays-as-html-17",
+            "html": "<div><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "attributes-of-raw-html-stay-encoded-1",
+            "html": "<span title=\"&quot; onmouseover=&quot;alert(1)\">x</span>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "attributes-of-raw-html-stay-encoded-2",
+            "html": "<a title=\"&quot; onmouseover=&quot;alert(1)\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "attributes-of-raw-html-stay-encoded-3",
+            "html": "<div title=\"&quot;`\"><em>x</em> &amp; &lt;y&gt;</div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-1",
+            "html": "<a href=\"u\" title=\"t&quot;) &lt;b&gt; [l](v) \\\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-2",
+            "html": "<a href=\"u\" title=\"AT&amp;T &amp;lt; **b** _c_\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-3",
+            "html": "<a href=\"u) &lt;b&gt;\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-4",
+            "html": "<a href=\"u)&quot;[l](v)\\**b**\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-5",
+            "html": "<a href=\"u v\" title=\"t\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-6",
+            "html": "<a href=\"https://example.com/a_(b)?c=d&amp;e=f#g\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-7",
+            "html": "<a href=\"((((a))))\">x</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-8",
+            "html": "<a href=\"http://[::1]/\">http://[::1]/</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-9",
+            "html": "<a href=\"mailto:!--@example.com\">!--@example.com</a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-10",
+            "html": "<img src=\"u v)\" alt=\"a](v) &lt;b&gt;\" title=\"&quot;\">",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-11",
+            "html": "<img src=\"a_(b).png\" alt=\"[a]\">",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "link-and-image-attributes-stay-inside-of-their-syntax-12",
+            "html": "<img alt=\"a\" title=\"b c\">",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-1",
+            "html": "<ul><li>a<br><code>- b</code></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-2",
+            "html": "<ul><li>a<br>- b</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-3",
+            "html": "<ul><li>a<br><span>- b</span></li></ul>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-4",
+            "html": "<ul><li>a<br><span><code>- b</code></span></li></ul>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-5",
+            "html": "<p>a\\<br><code>b</code></p>",
+            "options": {
+                "hard_break": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-6",
+            "html": "<div>\\<code>a</code> and <code>b</code></div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-delimiters-cannot-be-escaped-7",
+            "html": "<p>\\<code>a</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-1",
+            "html": "<span>x</span><blockquote><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-2",
+            "html": "<a href=\"u\">x</a><blockquote><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></blockquote>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-3",
+            "html": "<address>x</address><ul><li><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-4",
+            "html": "<div><ul><li><h2></h2><h2></h2><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></li></ul></div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-5",
+            "html": "<ul><li><address>x</address><ul><li><code>a</code></li></ul></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-6",
+            "html": "<ul><li>a<br><pre>b</pre></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-7",
+            "html": "<table><caption><div>x</div></caption><tr><th>h</th></tr><tr><td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-8",
+            "html": "<ol><li>a</li><ol><li>b</li></ol></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-9",
+            "html": "<p>x</p><ul><li>a</li></ul><blockquote>q</blockquote><pre>p</pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blocks-containing-code-start-on-their-own-line-10",
+            "html": "<ul><li>a<ul><li>b <code>c</code></li></ul></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-1",
+            "html": "<em><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></em>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-2",
+            "html": "<a href=\"u\"><pre><code class=\"language-php\">&lt;script&gt;alert(1)&lt;/script&gt;</code></pre></a>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-3",
+            "html": "<h2><pre>a\nb</pre></h2>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-4",
+            "html": "<b><pre>\n\nfoo</pre></b>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-5",
+            "html": "<ul><li><ul><li><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></li></ul></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-6",
+            "html": "<ul><li><ul><li>a</li><li><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></li></ul></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-7",
+            "html": "<ul><li><div><ul><li><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></li></ul></div></li></ul>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-8",
+            "html": "<ul><li><ul><li><details>a</details></li><li><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></li></ul></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-9",
+            "html": "<menu><li><pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre></li></menu>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-10",
+            "html": "<ul><li>a<ul><li><pre>a</pre></li></ul></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "preformat-which-cannot-be-fenced-stays-as-html-11",
+            "html": "<table><tr><th>h</th></tr><tr><td><pre>a\nb</pre> and <code>c|d</code></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-1",
+            "html": "<p>Wrap it in <code>&lt;?php</code> and <code>?&gt;</code>, then call <code>echo</code>.</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-2",
+            "html": "<p>a<br><code>foo()</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-3",
+            "html": "<p><span class=\"label\">Note:</span> run <code>cmd</code></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-4",
+            "html": "<div><p>a <code>b</code></p></div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-5",
+            "html": "<table><tr><td><pre>a = 1</pre></td></tr></table>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-6",
+            "html": "<html><head><title>T</title></head><body>Use <code>x()</code></body></html>",
+            "options": {
+                "remove_nodes": "head"
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-in-ordinary-content-is-not-kept-as-html-7",
+            "html": "<p>x</p><table><tr><th>h</th></tr><tr><td><em>s</em> and <code>c</code></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-1",
+            "html": "<p><code>&lt;b&gt;</code></p>",
+            "options": {},
+            "extensions": [
+                "custom-code"
+            ]
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-2",
+            "html": "<div><code>&lt;b&gt;</code></div>",
+            "options": {},
+            "extensions": [
+                "custom-code"
+            ]
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-3",
+            "html": "<div>a<br><code>&lt;b&gt;</code></div>",
+            "options": {},
+            "extensions": [
+                "custom-code"
+            ]
+        },
+        {
+            "id": "custom-code-converter-is-overridden-inside-of-raw-html-4",
+            "html": "<div><span>a</span> and <code>&lt;b&gt;</code></div>",
+            "options": {},
+            "extensions": [
+                "custom-code"
+            ]
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-1",
+            "html": "<p><code>a|**b**</code><br>-|-</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-2",
+            "html": "<div><code>a|**b**</code><br>-|-</div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-3",
+            "html": "<p>a | b \\| c</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-span-cannot-be-split-into-table-cells-4",
+            "html": "<table><tr><th>a | b \\| c</th></tr><tr><td><code>d|e</code></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-1",
+            "html": "<ul><li><pre><code>a\r**b**</code></pre></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-2",
+            "html": "<ol start=\"1000000000\"><li><pre>a</pre></li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-3",
+            "html": "<ol start=\"999999999\"><li>a</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-4",
+            "html": "<ol start=\"-5\"><li>a</li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-5",
+            "html": "<ol start=\"100\"><li>a<pre>b</pre></li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-6",
+            "html": "<ol start=\"99\"><li>a<pre>b</pre></li></ol>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-block-stays-inside-of-its-list-item-7",
+            "html": "<ul><li>y</li>t<ol><li><pre>a</pre></li></ol></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-in-attributes-do-not-start-new-lines-1",
+            "html": "<p>a <img src=\"i&#10;.png\" alt=\"b&#10;c\" title=\"d&#13;&#10;e\"></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "line-breaks-in-attributes-do-not-start-new-lines-2",
+            "html": "<p><a href=\"u\" title=\"d&#10;e\">t</a></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-1",
+            "html": "<table><tr><th>h</th></tr><tr><td><span>s</span> and <code>c</code></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-2",
+            "html": "<table><tr><th>h</th></tr><tr><td><span>s</span> and <code>c</code></td></tr></table>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-3",
+            "html": "<table><!-- a --><tr><th>h</th></tr><tr><td><code>c</code></td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-4",
+            "html": "<blockquote><td><code>c</code></td></blockquote>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-5",
+            "html": "<p><code>a</code></p><pre>b</pre><blockquote><td>c</td></blockquote>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-6",
+            "html": "<p><code>a</code></p><blockquote><td>c</td></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-7",
+            "html": "<p><code>a</code></p><table><!-- x --><tr><td>c</td></tr></table>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-in-a-table-containing-html-stays-as-html-8",
+            "html": "<blockquote>a<tr><td>b</td></tr><code>c|d</code></blockquote>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "code-language-cannot-end-the-info-string-1",
+            "html": "<pre><code class=\"language-x\n```\n**b**\">a</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-language-cannot-end-the-info-string-2",
+            "html": "<pre><code class=\"foo\tlanguage-php\">a</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "code-language-cannot-end-the-info-string-3",
+            "html": "<pre><code class=\"language-a`b\">a</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blockquotes-1",
+            "html": "<blockquote>Something I said?</blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blockquotes-2",
+            "html": "<blockquote><blockquote>Something I said?</blockquote></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "blockquotes-3",
+            "html": "<blockquote><p>Something I said?</p><p>Why, yes it was!</p></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "malformed-html-1",
+            "html": "<code><p>Some sample HTML</p></code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "malformed-html-2",
+            "html": "<strong><em>Strong italic</strong> Regular text",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "html5-tags-are-preserved-1",
+            "html": "<article>Some stuff</article>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "strip-unmarkdownable-1",
+            "html": "<span>Span</span>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "strip-comments-1",
+            "html": "<p>Test</p><!-- Test comment -->",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "strip-comments-2",
+            "html": "<!-- Test comment --><p>Test</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "strip-comments-3",
+            "html": "<p>Test</p><!-- Test comment -->",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "strip-comments-4",
+            "html": "<!-- Test comment --><p>Test</p>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "preserve-comments-1",
+            "html": "<p>Test</p><!-- more -->",
+            "options": {
+                "preserve_comments": [
+                    "more"
+                ]
+            },
+            "extensions": []
+        },
+        {
+            "id": "preserve-comments-2",
+            "html": "<p>Test</p><!-- Test comment --><!-- more -->",
+            "options": {
+                "preserve_comments": [
+                    "more"
+                ]
+            },
+            "extensions": []
+        },
+        {
+            "id": "preserve-comments-3",
+            "html": "<!-- Test comment --><p>Test</p><!-- Test comment -->",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comment-matching-encoding-hint-is-preserved-1",
+            "html": "<!--?xml encoding=\"UTF-8\"--><p>café</p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-1",
+            "html": "<p>a<!-- b <!-- c --></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-2",
+            "html": "<p>a<!-- b <!---></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-3",
+            "html": "<p>a<!-- b- --></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-4",
+            "html": "<p>a<!-- b --->c</p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-5",
+            "html": "<p>a<!-- -- b --></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-6",
+            "html": "<div>a\\<!-- b --></div>",
+            "options": {
+                "preserve_comments": true,
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-7",
+            "html": "<p><code>a</code><!-- c -->b</p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-8",
+            "html": "<p>a<!-- <img src=\"x\"> --></p>",
+            "options": {
+                "preserve_comments": true,
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-9",
+            "html": "<p>a<!--\n\n<img src=\"x\">\n\n--></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-10",
+            "html": "<h3><!--\r<img src=\"x\">\r--></h3>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-11",
+            "html": "<ul><li>a<!-- b\n  c --></li></ul>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "comments-which-browsers-would-end-early-are-not-preserved-12",
+            "html": "<p>a<!-- b \t c --></p>",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "preserve-comment-order-1",
+            "html": "<!-- 1 --><!-- 2 --><p>Test</p><!-- 3 -->",
+            "options": {
+                "preserve_comments": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "preserve-whitespace-1",
+            "html": "<a href=\"google.com\">google.com</a> <code>test</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "delete-blank-p-1",
+            "html": "<p></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "delete-blank-p-2",
+            "html": "<p></p>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "divs-1",
+            "html": "<div>Hello</div><div>World</div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "divs-2",
+            "html": "<div>Hello</div><div>World</div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "divs-3",
+            "html": "<div>Hello</div>\n<div>World</div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "divs-4",
+            "html": "<p>Paragraph</p><div>Hello</div><div>World</div>",
+            "options": {
+                "strip_tags": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "remove-nodes-1",
+            "html": "<div>Hello</div><div>World</div>",
+            "options": {
+                "remove_nodes": "div"
+            },
+            "extensions": []
+        },
+        {
+            "id": "remove-nodes-2",
+            "html": "<p>Hello</p><span>World</span>",
+            "options": {
+                "remove_nodes": "p span"
+            },
+            "extensions": []
+        },
+        {
+            "id": "html-entities-1",
+            "html": "<p>&amp;euro;</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "html-entities-2",
+            "html": "<code>&lt;p&gt;Some sample HTML&lt;/p&gt;</code>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-1",
+            "html": "<p>This is a test and&nbsp;test</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-2",
+            "html": "<p>12,50  € \n total</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-3",
+            "html": "<p>12&#x202F;€ and 1&#x2007;000</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-4",
+            "html": "<p><a href=\"u\">a&nbsp;b</a> <span>c</span>&nbsp;<span>d</span></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-5",
+            "html": "<ul><li>a&nbsp;b</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-6",
+            "html": "<p>foo&nbsp;<br>bar</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-7",
+            "html": "<p>&nbsp;- not a list</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-8",
+            "html": "<blockquote><p>&nbsp;- not a list</p></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-9",
+            "html": "<ul><li><p>&nbsp;- not a list</p></li><li>&nbsp;- nor this</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-10",
+            "html": "<table><caption>&nbsp;- not a list</caption><tr><td>a</td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "non-breaking-spaces-11",
+            "html": "<p>120.&nbsp;</p><p>-&nbsp;</p><p>a<br>+&nbsp;</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-12",
+            "html": "<p><strong>Total:&nbsp;</strong>12,50&nbsp;€</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-13",
+            "html": "<p>a<b>&nbsp;x</b>b</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-14",
+            "html": "<p>a<b>b&nbsp;</b><b>c</b>d</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-15",
+            "html": "<p>a<em>&nbsp;</em>b</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-16",
+            "html": "<p>a<em>&nbsp; b</em>c<em>d &nbsp;</em>e</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-17",
+            "html": "<p>a</p><p>&nbsp;</p><p>b</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-18",
+            "html": "<p>a</p>&nbsp;<p>b</p>\n&nbsp;\n<p>c</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-19",
+            "html": "<p>a</p>&nbsp;<pre>b</pre> <table><tr><td>c</td></tr></table>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-20",
+            "html": "<blockquote><p>&nbsp;</p><p>q&nbsp;</p></blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-21",
+            "html": "<p>line&nbsp;</p><p><b>bold&nbsp;</b></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-22",
+            "html": "<ul><li>&nbsp;</li><li>a&nbsp;</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "non-breaking-spaces-23",
+            "html": "<table><tr><th>&nbsp;a&nbsp;</th></tr><tr><td>&nbsp;</td></tr></table>",
+            "options": {},
+            "extensions": [
+                "table"
+            ]
+        },
+        {
+            "id": "sanitization-1",
+            "html": "<pre><code>&lt;script type = \"text/javascript\"&gt; function startTimer() { var tim = window.setTimeout(\"hideMessage()\", 5000) } &lt;/head&gt; &lt;body&gt;</code></pre>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-2",
+            "html": "<p>&gt; &gt; Look at me! &lt; &lt;</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-3",
+            "html": "<p>&gt; &gt; <b>Look</b> at me! &lt; &lt;<br />&gt; Just look at me!</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-4",
+            "html": "<p>Foo<br>--<br>Bar<br>Foo--</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-5",
+            "html": "<p>Foo<br>=<br>Bar<br>===<br>a = b<br>= =<br>=<em>x</em></p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-6",
+            "html": "<p>Foo<br>   ===&nbsp;</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-7",
+            "html": "<p>Foo<br>=<br>Bar</p>",
+            "options": {
+                "hard_break": true
+            },
+            "extensions": []
+        },
+        {
+            "id": "sanitization-8",
+            "html": "<ul><li>Foo<br>=</li><li>Bar<br>---</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-9",
+            "html": "<blockquote>Foo<br>=<br>Bar<br>-</blockquote>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-10",
+            "html": "<h1>Foo<br>=</h1>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-11",
+            "html": "<ul><li>Foo<br>=<pre>x</pre></li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-12",
+            "html": "<p>Foo<br>---\t</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-13",
+            "html": "<div>Thanks<br>--<br>Colin</div>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-14",
+            "html": "<address>Thanks<br>=<br>Colin</address>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-15",
+            "html": "<p><u>Foo<br>Bar</u><br>=</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-16",
+            "html": "<ul><li>Foo<br>- </li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-17",
+            "html": "<ul><li>Foo<br>- Bar</li></ul>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-18",
+            "html": "Foo<br />* Bar",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-19",
+            "html": "<p>123456789) Foo and 1234567890) Bar!</p>\n<p>1. Platz in 'Das große Backen'</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-20",
+            "html": "<p>\n+ Siri works well for TV and movies<br>\n- No 4K support\n</p>",
+            "options": {},
+            "extensions": []
+        },
+        {
+            "id": "sanitization-21",
+            "html": "<p>You forgot the &lt;!--more--&gt; tag!</p>",
+            "options": {},
+            "extensions": []
+        }
+    ]
+}

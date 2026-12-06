@@ -1,0 +1,123 @@
+{
+  "cases": [
+    {
+      "id": "sanitize-edges",
+      "html": "<!DOCTYPE x>\n&lt;html&gt;<body> &#xD;hi </body></html>\n",
+      "fn": "sanitize"
+    },
+    {
+      "id": "sanitize-decodes-once",
+      "html": "&amp;lt; &#96; &apos; &#0; &nbsp; &CounterClockwiseContourIntegral;",
+      "fn": "sanitize"
+    },
+    {
+      "id": "sanitize-order",
+      "html": "<html><body><head>&amp;#xD; Oak </head></body></html>",
+      "fn": "sanitize"
+    },
+    {
+      "id": "repeated-list",
+      "calls": [
+        "<ul><li>A</li><li>B</li></ul>",
+        "<ul><li>A</li><li>B</li></ul>"
+      ],
+      "options": {
+        "list_item_style_alternate": "*"
+      }
+    },
+    {
+      "id": "converter-failure",
+      "calls": [
+        "<div><blink>x</blink></div>",
+        "<p>Use <code>foo()</code></p>"
+      ],
+      "extensions": [
+        "failing"
+      ]
+    },
+    {
+      "id": "comment-only",
+      "html": "<!-- Oak -->",
+      "options": {
+        "preserve_comments": true
+      }
+    },
+    {
+      "id": "processing-instructions",
+      "html": "<?build abc?><p>x<?inside y?>z</p>",
+      "options": {
+        "preserve_comments": true
+      }
+    },
+    {
+      "id": "table-foster-text",
+      "html": "<table>stray<tr><td>a</td></tr></table><code>b()</code>",
+      "extensions": [
+        "table"
+      ]
+    },
+    {
+      "id": "table-orphan",
+      "html": "<td>A</td><p><code>x()</code></p>",
+      "extensions": [
+        "table"
+      ]
+    },
+    {
+      "id": "caption-disabled",
+      "html": "<table><caption>0</caption><tr><td>Oak</td></tr></table>",
+      "extensions": [
+        "table"
+      ],
+      "options": {
+        "table_caption_side": null
+      }
+    },
+    {
+      "id": "nbsp-and-pipes",
+      "html": "<table><caption> Oak</caption><tr><td align=\"right\"> a\\\\|b </td><th align=\"center\">c\\|d</th></tr></table>",
+      "extensions": [
+        "table"
+      ],
+      "options": {
+        "table_pipe_escape": "&#124;"
+      }
+    },
+    {
+      "id": "sample-pre-newlines",
+      "html": "<pre>\n\nOak</pre><b><pre>\n\nAsh</pre></b>"
+    },
+    {
+      "id": "attributed-body",
+      "html": "<!DOCTYPE html><html><body class=\"outer\"><p> Oak </p></body></html>"
+    },
+    {
+      "id": "bookstack-composed",
+      "html": "<h1>Title</h1><ul><li><input type=\"CHECKBOX\" checked=\"checked\">Done</li><li><input checked=\"\" type=\"checkbox\">Open</li></ul><div class=\"drop\" drawio-diagram=\"oak\"><img alt=\"A &amp; B\" src=\"/fig?a=x&amp;b=y\"></div><p class=\"callout warn\">Read <b>this</b></p><details><summary>More <i>here</i></summary><p>More</p></details><iframe src=\"/embed\"></iframe><pre class=\"language-rust\">\r\n<code class=\"language-rust\">x\r\ny</code></pre><a href=\"https://example.test\">https://example.test</a>",
+      "fn": "bookstack"
+    },
+    {
+      "id": "preceding-siblings-100",
+      "repeat": [
+        "<p>A</p>",
+        "<!---->",
+        100,
+        "<p>B</p>"
+      ]
+    },
+    {
+      "id": "preceding-siblings-101",
+      "repeat": [
+        "<p>A</p>",
+        "<!---->",
+        101,
+        "<p>B</p>"
+      ]
+    },
+    {
+      "id": "bookstack-delegation",
+      "fn": "bookstack",
+      "html": "<div><code>x()</code></div><p>Normal <img src=\"/oak\" alt=\"Oak\"></p><input type=\"text\"><pre class=\"discard\">text</pre>"
+    }
+  ]
+}
