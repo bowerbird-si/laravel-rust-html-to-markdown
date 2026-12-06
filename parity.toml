@@ -5,7 +5,7 @@ schema = 1
 [upstream]
 package = "league/html-to-markdown"
 version = "5.2.4"
-commit = "18ab72b9c26d25ad43107632e8448a63c67e7483"     # the full commit SHA of that release
+commit = "18ab72b9c26d25ad43107632e8448a63c67e7483"
 license = "MIT"
 url = "https://github.com/thephpleague/html-to-markdown"
 
@@ -30,12 +30,132 @@ source = "self"
 level = "partial"
 verified = 2026-12-06
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of league/html-to-markdown"
+id = "convert.core"
+upstream = "HtmlConverter::convert and __invoke handle empty input, plain text, entities, and reusable instances after errors"
 status = "planned"
 core = true
+
+[[ability]]
+id = "convert.sanitize"
+upstream = "HtmlConverter::sanitize exact entity decode, doctype strip, wrapper tag order, and edge whitespace trim"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.text-and-paragraphs"
+upstream = "TextConverter and ParagraphConverter escaping, whitespace collapsing, blank paragraph removal, and U+00A0/U+2007/U+202F no-break spaces"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.headers"
+upstream = "HeaderConverter supports h1-h6 in setext (default) and atx header_style, including inside blockquotes and with <br>"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.emphasis"
+upstream = "EmphasisConverter handles em, i, strong, b with bold_style, italic_style, and adjacent sibling pre-conversion"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.links"
+upstream = "LinkConverter and LinkSyntax handle anchors, titles, balanced parens depth 3, href='0', mailto:, use_autolinks, and strip_placeholder_links"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.images"
+upstream = "ImageConverter handles img src, alt, title escaping, and titled images with empty destinations"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.lists"
+upstream = "ListBlockConverter and ListItemConverter handle ul, ol, nested lists, start attributes, list_item_style, and list_item_style_alternate"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.blockquote"
+upstream = "BlockquoteConverter handles simple, multi-paragraph, heading, and nested blockquotes"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.code"
+upstream = "CodeConverter, PreformattedConverter, and Backticks handle inline code, fenced blocks, shortest absent run, info strings, and raw-HTML fallback"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.breaks-and-rules"
+upstream = "HardBreakConverter (<br>, hard_break option) and HorizontalRuleConverter (<hr>)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.div-and-default"
+upstream = "DivConverter and DefaultConverter preserve unknown HTML5 tags or strip them with strip_tags"
+status = "planned"
+core = true
+
+[[ability]]
+id = "converter.comments"
+upstream = "CommentConverter strips or preserves HTML comments (including trimmed selected comments and premature-close rejection)"
+status = "planned"
+
+[[ability]]
+id = "converter.tables"
+upstream = "Optional TableConverter converts tables (td/th alignment, caption '0', top/bottom/null, cell flattening, pipe escaping, pre-convert text stripping)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "config.remove-nodes"
+upstream = "remove_nodes strips specified tag subtrees without corrupting surrounding blocks or merged emphasis"
+status = "planned"
+core = true
+
+[[ability]]
+id = "config.options-and-coerce"
+upstream = "Configuration defaults, merge, replace, setOption, getOption, custom keys, chainable HtmlConverter::setOptions, and Coerce::toString"
+status = "planned"
+core = true
+
+[[ability]]
+id = "environment.registry"
+upstream = "Environment::createDefaultEnvironment, getConfig, addConverter (last registration wins), getConverterByTag, and configuration-aware converters"
+status = "planned"
+core = true
+
+[[ability]]
+id = "element.api"
+upstream = "ElementInterface navigation (parent, children, next, previous, isBlock, isWhitespace, isDescendantOf, equals, siblingPosition, getValue, C14N getChildrenAsString)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "environment.custom-and-pre-converters"
+upstream = "Custom Converter and PreConverter hooks with inherited ConverterKind classification and fallible error propagation"
+status = "planned"
+core = true
+
+[[ability]]
+id = "security.raw-html-and-preceding"
+upstream = "RawHtml attribute encoding, raw-code override inside HTML/malformed tables, PrecedingMarkdown backslash/100-sibling cutoff"
+status = "planned"
+core = true
+
+[[ability]]
+id = "security.pathological"
+upstream = "Upstream 9-case pathological input suite completes linearly without stack overflow or quadratic blowup"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cli.binary"
+upstream = "Standalone bin/html-to-markdown CLI (stdin, file argument, help, unknown option errors)"
+status = "planned"
