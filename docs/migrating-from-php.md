@@ -86,5 +86,6 @@ HTML prevents Markdown syntax from being recognized.
 ## Next steps
 
 - [Getting started](getting-started.md) — install the adapter or core crate and register `HtmlToMarkdownServiceProvider`.
+- [Cookbook](cookbook.md) — tested recipes for Laravel services, bounds, concurrency, and custom `Converter` traits.
 - [Security](security.md) — raw HTML handling and `max_input_bytes` / `max_depth` limits.
 - [Troubleshooting](troubleshooting.md) — `HtmlToMarkdownError` variants and common conversion pitfalls.

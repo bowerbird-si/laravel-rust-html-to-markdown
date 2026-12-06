@@ -86,6 +86,7 @@ assert_eq!(table, "| Page |\n|---|\n| Oak |");
 
 ## Next steps
 
+- [Cookbook](cookbook.md) — tested recipes for Laravel singletons, limits, concurrency, and custom converters.
 - [Migrating from PHP](migrating-from-php.md) — `league/html-to-markdown` API, option, and converter mappings.
 - [Security](security.md) — raw HTML trust boundaries and input/depth limits before rendering user-supplied Markdown.
 - [Troubleshooting](troubleshooting.md) — `HtmlToMarkdownError` variants, opt-in tables, and parser differences.

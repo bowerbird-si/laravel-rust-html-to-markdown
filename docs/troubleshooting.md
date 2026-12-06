@@ -73,5 +73,6 @@ Look up every `HtmlToMarkdownError` variant and resolve common issues with table
 ## Next steps
 
 - [Getting started](getting-started.md) — install the adapter or core crate, configure options, and register `TableConverter`.
+- [Cookbook](cookbook.md) — tested recipes for Laravel services, limits, concurrency, and custom converters.
 - [Migrating from PHP](migrating-from-php.md) — full `league/html-to-markdown` API and option table.
 - [Security](security.md) — trust boundaries, raw HTML handling, and input/depth limits.

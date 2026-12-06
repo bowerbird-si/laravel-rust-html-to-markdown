@@ -15,5 +15,6 @@ Community package, not affiliated with Laravel.
 
 | If you want to… | Read |
 | --- | --- |
+| Copy tested recipes for Laravel services, limits, concurrency, and custom converters | [Cookbook](cookbook.md) |
 | Choose input/depth limits and handle user-supplied HTML safely | [Security](security.md) |
 | Look up `HtmlToMarkdownError` variants and fix common conversion issues | [Troubleshooting](troubleshooting.md) |
