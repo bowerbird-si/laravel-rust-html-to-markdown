@@ -84,7 +84,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-html-to-markdown-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "html5ever",
  "serde_json",

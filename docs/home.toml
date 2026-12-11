@@ -3,7 +3,7 @@
 
 tagline = "Convert HTML fragments to Markdown with League-compatible defaults and custom converters."
 lead = "Rust port of league/html-to-markdown 5.2.4, checked against 520 PHP fixtures. Convert HTML with setext or ATX headings, opt-in Markdown tables, custom element converters, and a shared Laravel for Rust service provider."
-install = "cargo add laravel-rust-html-to-markdown"
+install = "cargo add laravel-rust-html-to-markdown@0.2"
 
 [[feature]]
 title = "League-compatible defaults"
