@@ -79,6 +79,7 @@ Markdown output, so apply your renderer’s untrusted-input policy before showin
 <!-- kit:related -->
 ## Related packages
 
+- [`laravel-go-html-to-markdown`](https://github.com/bowerbird-si/laravel-go-html-to-markdown): the Go version of this package.
 - [`laravel-rust-purifier`](https://github.com/bowerbird-si/laravel-rust-purifier) ([docs](https://oss.bowerbird.si/purifier/)): sanitize HTML before conversion or after rendering.
 - [`laravel-rust-pdf`](https://github.com/bowerbird-si/laravel-rust-pdf): export rendered documents as PDF.
 - [`laravel-rust-image`](https://github.com/bowerbird-si/laravel-rust-image) ([docs](https://oss.bowerbird.si/image/)): prepare images referenced by converted documents.
