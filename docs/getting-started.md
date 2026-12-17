@@ -2,7 +2,7 @@
 
 Install the crate, convert a short article, then register a shared converter if your code runs inside a Laravel for Rust application.
 
-The adapter requires Laravel for Rust 0.3. Check the supported Rust version in the [compatibility table](https://github.com/bowerbird-si/laravel-rust-html-to-markdown#compatibility).
+The adapter requires Laravel for Rust 0.4. Check the supported Rust version in the [compatibility table](https://github.com/bowerbird-si/laravel-rust-html-to-markdown#compatibility).
 
 ```sh
 cargo add laravel-rust-html-to-markdown@0.2
