@@ -15,7 +15,7 @@ your own elements, or share a converter through the Laravel for Rust application
 
 ```toml
 [dependencies]
-laravel-rust-html-to-markdown = "0.4"
+laravel-rust-html-to-markdown = "0.5"
 ```
 
 ```rust
@@ -69,7 +69,7 @@ Markdown output, so apply your renderer’s untrusted-input policy before showin
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
 | `laravel-rust-html-to-markdown-core` | none | — | — | 1.99 |
-| `laravel-rust-html-to-markdown` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-html-to-markdown` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
